@@ -7,7 +7,7 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 - 核心层 `QAppCore`、状态层 `StudyStore`、SQLite 持久化、严格 JSON 解析/校验/导出、搜索与 49 个 SPM 单测**已完成并在 Linux Swift 6.0.3 工具链上实际运行通过**；本次 UI 任务未改动核心语义。
 - **完整 SwiftUI 界面已实现**（24 个 App Swift 源文件）：原生 Miuix 组件层、iPhone/iPad 响应式工作区、学习页、题库/收藏页、题目目录、书签菜单、长按管理菜单、重命名/移除/导入/创建题单弹层、Markdown+LaTeX、文件导入导出与深浅色。
 - Miuix token 由 canonical `design/miuix-tokens.json` 生成 `QApp/Miuix/MiuixTokens.swift`（**生成物，不要手改**）。两端一致性由 `bash scripts/check-miuix-tokens.sh` 校验；本次使用的派生色包含 `glassStroke` / `glassHighlight` / `press`。
-- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51929195348)（`macos-26`，run `51929195348`）对 Q-App-Swift commit `e2aa552` 构建 iphoneos Release 并产出未签名 IPA artifact，结果 `BUILD SUCCEEDED`（此前 `335290d`…`2607ac1` 的 Xcode 构建亦均通过）。**Actions 仅用于 CI 编译与产出未签名 IPA**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
+- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer` 的 `ios-build.yml`](https://github.com/ltdq/iOS-builer/actions/workflows/ios-build.yml)（`macos-26`）获取 Q-App-Swift 最新 `main` 提交，构建 iphoneos Release 并上传 `Q-App-<sha>-unsigned.ipa` artifact，结果 `BUILD SUCCEEDED`。**Actions 仅用于 CI 编译与产出未签名 IPA**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
 - 本次不 git commit（由 root 统一处理）；`.gitignore` 已忽略 `.build/`、构建产物、`DerivedData/` 与本地 `library.db`。
 
 ## 功能
@@ -88,7 +88,7 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 | `MiuixCard.swift` | `MiuixCard` | 20pt 圆角卡（半透明填充 + 描边 + 阴影，不背景模糊，对齐原版 GlassCard），可选点击/按下态 |
 | `MiuixTheme.swift` | `MiuixTheme`、`MiuixIcon`/`MiuixIconSizes`、`MiuixText`、`MiuixSelectableTextModifier`、`MiuixFrameReporter`、无障碍小工具 | 语义色别名（ink/muted/accent/error/surface/disabledInk）、字阶/行距/弹簧映射、图标封装、文本选择与坐标回报 |
 | `MiuixButtons.swift` | `MiuixIconButton`、`MiuixPillButton`、`MiuixDialogButtons` | 44pt 图标按钮（可选玻璃圆底）、primary/secondary/destructive/text 胶囊按钮（含禁用色）、等宽按钮行 |
-| `MiuixControls.swift` | `MiuixSearchField`、`MiuixTextField`、`MiuixSegmentedTabs`、`MiuixRadio`、`MiuixCheckbox` | 放大镜/占位/清空/搜索键、单行输入框、胶囊轨道 + `matchedGeometryEffect` 选中指示、单选圈与勾选圆点 |
+| `MiuixControls.swift` | `MiuixSearchField`、`MiuixTextField`、`MiuixSegmentedTabs`、`MiuixRadio`、`MiuixCheckbox` | 放大镜/占位/清空/搜索键、单行输入框、胶囊轨道 + `matchedGeometryEffect` 选中指示、单选圈与勾选圆点；搜索框/输入框聚焦时 2pt primary 描边过渡（原厂 TextField 设计） |
 | `MiuixNavigation.swift` | `MiuixNavigationItem`、`MiuixNavigationBar`、`MiuixFloatingToolbar` | 44/56pt 胶囊底栏（选中胶囊 + `.isSelected`）、浮动工具栏玻璃底 |
 | `MiuixOverlays.swift` | `MiuixDialog`、`MiuixSheet`、`MiuixPopup`、`MiuixMenuItem`、`MiuixPopupDivider`、`MiuixPopupMetrics`、`MiuixToast`、`MiuixSidePanel` | 遮罩 + 32 圆角/24 内边距对话框；底部弹层（拖拽条、标题/关闭、28 顶圆角、比例高度）；锚定浮层（16pt 间距、空间不足向上翻转、避开安全区）；菜单项（图标/chevron/勾选/危险色/禁用）；侧栏 28 圆角/折叠 44 圆形按钮与内容裁剪淡出 |
 
@@ -207,7 +207,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 | 核心编译 + 49 个单测 | `./scripts/run_core_tests.sh` | `Executed 49 tests, with 0 failures (0 unexpected)`；`swift test` 无编译 error |
 | 工程生成 | `ruby scripts/generate_xcodeproj.rb` | QApp 24 个 Swift 源 + 1 个资源；QAppTests 6 个核心测试 + 1 个 App 测试 |
 | 工程静态校验 | `ruby scripts/verify_xcodeproj.rb` | 全部 `ok`，退出码 0（target/配置/本地包/源与资源完整性/scheme/资源/AccentColor 对齐） |
-| 真实 Xcode 构建与 IPA（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51929195348)（`macos-26`）run `51929195348`，Q-App-Swift commit `e2aa552`；另 `335290d`…`2607ac1` 也已通过 | `xcodebuild BUILD SUCCEEDED`；产物 `Q-App-e2aa552…-unsigned-ipa`（含 `Q-App-…-unsigned.ipa`；未签名，需本地 Apple ID 重签） |
+| 真实 Xcode 构建与 IPA（CI，非本机） | GitHub Actions [`ltdq/iOS-builer` 的 `ios-build.yml`](https://github.com/ltdq/iOS-builer/actions/workflows/ios-build.yml)（`macos-26`） | 每次成功运行 `xcodebuild BUILD SUCCEEDED`，artifact `Q-App-<sha>-unsigned-ipa`（含 `Q-App-…-unsigned.ipa`，未签名，需本地 Apple ID 重签） |
 
 **未验证 / 仅本机静态或逻辑验证的部分（本机没有 Xcode / iOS 模拟器 / 真机）**：
 

@@ -38,11 +38,19 @@ python3 Swift/scripts/generate_miuix_tokens.py
 - `shape`：`card=20`、`plainCard=16`、`textField=16`、`dialog=32`、`dialogButton=16`、`popup=24`、`bottomSheet=28`、`glassSurface=24`、`floatingToolbar=50`、`navigationRailExpanded=20`、`navigationRailCollapsed=22`、`navigationBar=27`、`pill=999` 等。
 - `size` / `spacing`：Miuix 组件的公开默认尺寸（导航栏、顶栏、侧栏、弹层、列表等）与 Q&A 应用排版间距。
 - `motion`：页面、侧栏、导航胶囊、目录、弹层的弹簧参数（response/damping）与近似时长；两端都用同一组数值映射到各自的动画 API。
-- `glass`：卡片/面板透明度、遮罩、描边、阴影参数；原生端使用系统材质（ArkUI `backgroundBlurStyle`、SwiftUI `.ultraThinMaterial`/`.regularMaterial`）+ 这些 token 近似上游着色器玻璃效果。
-- `miuixNav`：从上游 `miuix-nav` 的 `NavTransitions.MiuixDefault` / `NavMotion` 提取的转场参数（程序化时长 500ms、spring .8/.95、进入页整宽滑入、被覆盖页 1/4 宽视差、alpha 衰减 0.1、Expansion 初始缩放 0.85 / 圆角 28）。原生端生成 `MiuixNavTokens`，用于学习页切题与手机页面切换的方向性转场。
+- `glass`：卡片/面板透明度、遮罩、描边、阴影参数，以及原厂材质模糊半径 `materialBlurPuredThin=20`、`materialBlurActionBarLight=40`、`materialBlurActionBarDark=60`、`materialBlurPopup=60`、`materialBlurDialog=60`；原生端使用系统 blur/Material + 这些 token 近似上游着色器玻璃效果（边界与映射见下方“玻璃与 AGSL 边界”）。
+- `motion.spring.question`（response 0.31s / damping 0.95）与 `shared`（0.29s / 0.94）：按 Kotlin Q&A 的切题 `AnimatedContent` 整宽平行滑动与共享元素飞行提取；`page`（0.24s / 0.95）用于 `HorizontalPager` 手机页面切换。翻页采用**平行式**（新旧页同时整宽滑动，无覆盖视差与透明度衰减），与 Kotlin 参考一致；上游 `miuix-nav` 的 `MiuixDefault` 是覆盖式预设，未用于 Q&A 翻页。
 - `app`：应用级常量（断点 740、侧栏宽 26% clamp 240–312、底栏 56、动作胶囊宽度公式、目录/创建题单弹层高度比例、正文最大宽 820 等）。
 
 > 说明：Compose 端的 AGSL/RuntimeShader 玻璃着色器无法在 ArkUI/SwiftUI 中直接复用；原生适配用系统材质 + 半透明填充 + 高光描边 + 阴影逼近。颜色角色、字体、圆角、组件尺寸、间距与动效参数保持一致，因此两端观感统一且可逐项核对。
+
+### 玻璃与 AGSL 边界（原生等价优先）
+
+- 上游 `miuix-glass` 用 AGSL RuntimeShader 叠加多层模糊、颜色混合（PlusDarker/SoftLight/HardLight）、边缘高光与阴影；无 AGSL 时有 fallback。它不是一个可直接在原生端复用的着色器。
+- ArkTS（API 26 SDK）：未发现公开的自定义 runtime shader 接口；原生等价为 `backdropBlur` / `backgroundBlurStyle` / `visualEffect(Filter)`，以及 API 12+ 的 `linearGradientBlur`（线性渐变前景模糊）。实际实现用原生 blur/material，不伪造 AGSL 代码。
+- SwiftUI（iOS 17+）：平台有 Metal `Shader`，但按“原生等价优先”仍使用系统 Material；不引入自定义 Metal 着色器。`.ultraThinMaterial` ≈ PuredThin，`.regularMaterial` ≈ Popup/Dialog，顶栏 `.thinMaterial` 近似 ActionBarMask（系统 Material 无逐像素半径控制）。
+- 材质模糊半径已进入 token（上节）；ArkTS 使用原厂数值（PuredThin 20、Popup/Dialog 60、顶栏浅色 40；顶栏深色 60 仍为近似待调）。卡片、列表行、搜索框按原厂 `GlassCard`/`GlassTextField` **不自身模糊背景**，只保留半透明填充/描边/阴影；SwiftUI 对应组件 `material: .none`。
+- 目录 BottomSheet 的 header 浮动 + 滚动渐进模糊、搜索框聚焦描边等按各端实现能力使用原生方案，具体参数与未移植差异记录在各端 README。原生组件混搭时统一走 `MiuixGlass*`/Material 语义 token，不再为单个组件手写不同模糊或填充。
 
 ## 2. 原生组件层（两端对应）
 
@@ -62,7 +70,7 @@ python3 Swift/scripts/generate_miuix_tokens.py
 | `RadioButton` / `Checkbox` | `MiuixRadio`、`MiuixCheckbox` | 选项单选圈、正确态、错误态、多选圆点 |
 | `Text`（字阶） | `MiuixText`/样式映射 | 字阶、行高、次级色、截断、可选中 |
 | `GlassNavigationRail` | `MiuixSidePanel` | 展开宽度、收起胶囊、圆角 28、边缘高光、内容淡入淡出、分组折叠 |
-| `miuix-nav`（`NavTransitions.MiuixDefault` / `Expansion`） | `MiuixNav` / `MiuixNavTokens` | 原生方向性翻页转场：新页从尾侧整宽滑入，旧页反向视差 1/4 宽并轻微衰减；入口元素展开语义（初始缩放 0.85、圆角 28）；SwiftUI 可用 `matchedGeometryEffect`/转场等价实现。 |
+| Kotlin `AnimatedContent` 切题 + `HorizontalPager` 切页（Q&A 参考） | ArkTS `MiuixNav` 平行滑动 helper；SwiftUI 转场 `.move`/双页 offset | 平行式翻页：新旧页同时整宽滑动，无覆盖视差与淡出；切题用 `MiuixSprings.question`，页面切换用 `MiuixSprings.page`，共享元素飞行用 `MiuixSprings.shared`（与 Kotlin 的 `.31/.95`、`.24/.95`、`.29/.94` 一致）。 |
 | `SharedTransitionLayout`（参考 Q&A 的 `Modifier.shared`） | ArkUI `geometryTransition` / 自绘共享元素层；SwiftUI `matchedGeometryEffect` | 元素复用：题库/题单行名称 ↔ 学习页标题、搜索结果题干 ↔ 学习页题干、目录当前项等。ArkTS 完全可实现；若 `geometryTransition` 的绑定限制不适用，使用测量 rect 的 overlay 飞行层。 |
 | `GlassShape` / squircle | 统一圆角 + `.clipShape(RoundedRectangle(style: .continuous))` / `clip(true)` | 连续曲率近似 |
 
@@ -83,7 +91,7 @@ python3 Swift/scripts/generate_miuix_tokens.py
 
 1. `bash scripts/check-miuix-tokens.sh` 通过：三份 canonical 逐字节相同，两端生成物与 JSON 同步。
 2. ArkTS 构建通过，生成的颜色资源可被 `MiuixColors` 引用；SwiftUI 源 `swiftc -parse` 通过，Xcode 工程包含 `MiuixTokens.swift` 与组件文件。
-3. 业务视图搜索检查：不应再出现魔法色值（除应用图标、品牌图形），颜色/字号/圆角应来自 `MiuixColors`、`MiuixTypography`、`MiuixShape`、`MiuixSpacing`、`MiuixSizes`、`MiuixAppTokens`、`MiuixNavTokens` 或 Miuix 组件。
+3. 业务视图搜索检查：不应再出现魔法色值（除应用图标、品牌图形），颜色/字号/圆角/动效应来自 `MiuixColors`、`MiuixTypography`、`MiuixShape`、`MiuixSpacing`、`MiuixSizes`、`MiuixSprings`、`MiuixAppTokens` 或 Miuix 组件。
 4. 深色模式：两端切换系统深色后，背景/卡片/文字/强调色自动跟随；实际验证结果记录在 README 与最终验收中。
 5. 对照 Kotlin 截图逐屏检查：手机学习/题库、平板学习/侧栏、目录、创建题单、长按菜单、收藏菜单、对话框、空库与作答态。
 
@@ -93,3 +101,9 @@ python3 Swift/scripts/generate_miuix_tokens.py
 2. 运行两端生成器（见 §1），不要手改生成文件。
 3. 运行 `bash scripts/check-miuix-tokens.sh`。
 4. 若新增 token 名称，在两端 `miuix/` 组件层补充对应语义映射；不要在业务层绕开 token。
+
+## 6. 资产与参考位置
+
+- 截图/录屏：`captures/kotlin/`（Kotlin 参考）与 `captures/arkts/`（ArkTS 验证）；不随源码仓库提交。
+- 示例 JSON：`examples/计算机组成原理.json`（173 题）与 `examples/smoke.json`（5 题）；Kotlin androidTest 与 Swift 可选样例测试读取工作区 `../examples`。
+- 说明文档：`docs/`（本文件、`porting-spec.md`、`ui-kit.md`）；Kotlin 参考源码在 `Kotlin/`，构建缓存与测试输出不入库。

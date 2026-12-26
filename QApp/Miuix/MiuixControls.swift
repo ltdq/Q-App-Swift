@@ -68,6 +68,12 @@ struct MiuixSearchField: View {
                 material: .none
             )
         }
+        .overlay {
+            RoundedRectangle(cornerRadius: MiuixShape.textField, style: .continuous)
+                .strokeBorder(MiuixTheme.accent, lineWidth: 2)
+                .opacity(focused ? 1 : 0)
+                .animation(.easeInOut(duration: Double(MiuixDurations.fast) / 1000), value: focused)
+        }
         .frame(minHeight: 42)
     }
 }
@@ -124,6 +130,12 @@ struct MiuixTextField: View {
                 fill: MiuixColors.searchFieldFill,
                 material: .none
             )
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: MiuixShape.textField, style: .continuous)
+                .strokeBorder(MiuixTheme.accent, lineWidth: 2)
+                .opacity(focused ? 1 : 0)
+                .animation(.easeInOut(duration: Double(MiuixDurations.fast) / 1000), value: focused)
         }
     }
 }
