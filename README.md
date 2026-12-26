@@ -7,7 +7,7 @@ Q&A 的 iOS 17+ 复刻工程。行为契约见仓库根 `docs/porting-spec.md`�
 - 核心层 `QAppCore`、状态层 `StudyStore`、SQLite 持久化、严格 JSON 解析/校验/导出、搜索与 49 个 SPM 单测**已完成并在 Linux Swift 6.0.3 工具链上实际运行通过**；本次 UI 任务未改动核心语义。
 - **完整 SwiftUI 界面已实现**（24 个 App Swift 源文件）：原生 Miuix 组件层、iPhone/iPad 响应式工作区、学习页、题库/收藏页、题目目录、书签菜单、长按管理菜单、重命名/移除/导入/创建题单弹层、Markdown+LaTeX、文件导入导出与深浅色。
 - Miuix token 由 canonical `design/miuix-tokens.json` 生成 `QApp/Miuix/MiuixTokens.swift`（**生成物，不要手改**）。两端一致性由 `bash scripts/check-miuix-tokens.sh` 校验；本次使用的派生色包含 `glassStroke` / `glassHighlight` / `press`。
-- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51917807637)（`macos-26`，run `51917807637`）对 Q-App-Swift commit `335290d` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（由 root 触发并反馈）。**未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`**（见[验证](#验证)）。
+- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51918130166)（`macos-26`，run `51918130166`）对 Q-App-Swift commit `a0ea6c5` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（此前对 `335290d`、`c97a51a` 亦各通过一次）。**Actions 仅用于 CI 编译**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
 - 本次不 git commit（由 root 统一处理）；`.gitignore` 已忽略 `.build/`、构建产物、`DerivedData/` 与本地 `library.db`。
 
 ## 功能
@@ -141,9 +141,27 @@ Swift/
 ## 打开、构建与测试（需 macOS + Xcode 15 或更新）
 
 1. `open QApp.xcodeproj`，选择共享 scheme `QApp`。
-2. 选择 iOS 17+ 模拟器或真机运行（⌘R）。真机需在 target `QApp` → Signing & Capabilities 选择自己的 Team（工程未写死 `DEVELOPMENT_TEAM`）。
+2. 选择 iOS 17+ 模拟器或真机运行（⌘R）。真机需在 target `QApp` → Signing & Capabilities 选择自己的 Team（工程未写死 `DEVELOPMENT_TEAM`）；个人 Apple ID 的免费 Personal Team 即可，详见下一节。
 3. ⌘U 运行 `QAppTests`：宿主为 `QApp.app`，包含 `QAppCore/Tests/QAppCoreTests` 的 6 个核心测试文件与 `QAppTests/AppSmokeTests.swift`（bundle id `org.cy.qna`、显示名 `Q&A`、核心链接）。
 4. 应用配置：target `QApp`、显示名 `Q&A`、bundle id `org.cy.qna`、最低 iOS 17、iPhone/iPad（family 1,2）、iPhone 竖/横屏、iPad 四方向、自动生成 Info.plist、`AppIcon` + `AccentColor`。
+
+### 本地真机测试（Apple ID 个人团队）
+
+GitHub Actions（`ltdq/iOS-builer`）**只做 CI 编译**（`xcodebuild build`，不签名、不跑模拟器/真机、不运行测试）；运行期验证在开发者本地设备用 Apple ID 完成：
+
+1. 在 Xcode 打开 `QApp.xcodeproj`，选中 `QApp` target → **Signing & Capabilities**，勾选 **Automatically manage signing**，Team 选择你的 Apple ID 个人团队（Personal Team）。工程没有写死 `DEVELOPMENT_TEAM`；若提示 bundle id 已被占用，可临时改成自己的唯一 id（如 `com.<name>.qna`）后重新构建。
+2. 用数据线连接 iPhone/iPad，在设备上信任开发者证书；iOS 16+ 需在“设置 → 隐私与安全性 → 开发者模式”中开启开发者模式并重启。
+3. 在 Xcode 选择该设备运行（⌘R）。免费 Personal Team 的签名有效期为 7 天，过期后重新运行即可。
+4. 也可以先用 ⌘U 在模拟器/真机跑 `QAppTests`，再手工走 spec §7 的功能路径；本仓库没有 XCUITest。
+5. 触发 CI 编译（不用于运行期测试）：
+
+```sh
+gh workflow run ios-build.yml -R ltdq/iOS-builer
+gh run list -R ltdq/iOS-builer --workflow ios-build.yml --limit 5
+gh run view <run-id> -R ltdq/iOS-builer --log-failed
+```
+
+CI 每次解析 `ltdq/Q-App-Swift` 指定 ref 的最新提交，成功编译后用 marker cache 记住 commit，默认不重复构建；可用 `-f force=true` 强制重建。`QAppCore/.build` 与 `DerivedData` 跨运行缓存。
 
 ### 新增/删除 Swift 文件后
 
@@ -188,11 +206,11 @@ cd .. && bash scripts/check-miuix-tokens.sh
 | 核心编译 + 49 个单测 | `./scripts/run_core_tests.sh` | `Executed 49 tests, with 0 failures (0 unexpected)`；`swift test` 无编译 error |
 | 工程生成 | `ruby scripts/generate_xcodeproj.rb` | QApp 24 个 Swift 源 + 1 个资源；QAppTests 6 个核心测试 + 1 个 App 测试 |
 | 工程静态校验 | `ruby scripts/verify_xcodeproj.rb` | 全部 `ok`，退出码 0（target/配置/本地包/源与资源完整性/scheme/资源/AccentColor 对齐） |
-| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51917807637)（`macos-26`）run `51917807637`，Q-App-Swift commit `335290d` | `xcodebuild BUILD SUCCEEDED`（QApp target；由 root 触发并反馈，本机 Linux 无法复现） |
+| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51918130166)（`macos-26`）run `51918130166`，Q-App-Swift commit `a0ea6c5`；另 `335290d`、`c97a51a` 也已通过 | `xcodebuild BUILD SUCCEEDED`（QApp target；由 `gh workflow run` 触发，本机 Linux 无法复现） |
 
 **未验证 / 仅本机静态或逻辑验证的部分（本机没有 Xcode / iOS 模拟器 / 真机）**：
 
-- iOS 模拟器/真机启动与交互、手势/滚动/键盘的运行时行为、XCUITest/手工 UI 流程、`QAppTests`（含 `AppSmokeTests`）均**未执行**；CI 反馈的是 `QApp` 的 Xcode 构建成功，未提供模拟器或测试结果。CI 通过后本仓库源码未再改动（仅 README 与工程文件再生成，由 root 重新触发 CI 确认）。
+- iOS 模拟器/真机启动与交互、手势/滚动/键盘的运行时行为、XCUITest/手工 UI 流程、`QAppTests`（含 `AppSmokeTests`）均**未在本次环境执行**；CI 只用 `xcodebuild build` 验证可编译（不签名、不跑模拟器/真机）。运行期测试请按[本地真机测试](#本地真机测试apple-id-个人团队)在本地设备 + Apple ID 个人团队完成。
 - 本机所有 SwiftUI 视图（`QApp/Views/**`、`QApp/Miuix/Miuix*` 中除生成 token 之外的部分、`QAppApp`）只做了 `swiftc -parse`；其 Swift 类型检查与现实设备表现以 CI 构建和后续模拟器验证为准。
 - Edge-to-Edge 在设备上的实际安全区数值、滚动穿透顶栏/底栏效果、旋转、键盘、深浅色、字号动态缩放等运行时表现；
 - `.fileImporter` / `.fileExporter` 的真实文件选择/保存/取消回调、iCloud/安全作用域细节；
@@ -284,7 +302,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
-- **构建已验证、运行期未验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51917807637`，Q-App-Swift commit `335290d`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均未实机验证；`QAppTests` 未执行。
+- **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，最新 run `51918130166` / Q-App-Swift `a0ea6c5`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。
 - 列表使用 SwiftUI `ScrollView + LazyVStack`；分页哨兵在 iOS 上通过 `onAppear` 触发加载下一页，属于常规但未实机验证的懒加载行为；极少数情况下需要轻微滚动才触发下一页。
