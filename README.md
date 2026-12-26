@@ -302,6 +302,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
+- **跨端差异（本轮 ArkUI 反馈后追加）**：ArkTS 端已实现“题库/题单行名称 ↔ 学习页标题”“搜索结果题干 ↔ 学习页题干”的共享元素飞行层，以及自研 MiuixNav（MiuixDefault：新页整宽滑入、旧页 1/4 视差 + alpha 衰减）用于学习页切题与手机学习/题库切页；**SwiftUI 端未实现对应增强**，切题仍为滑动+淡入、手机页切换仍为拖拽偏移，`miuixNav` token 已同步生成但 SwiftUI 代码尚未引用。若需要双端动效完全对齐，应在本地 Xcode 可运行验证时补齐。
 - **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51919859730` / Q-App-Swift `17ed732`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。
