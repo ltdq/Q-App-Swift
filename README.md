@@ -7,7 +7,7 @@ Q&A 的 iOS 17+ 复刻工程。行为契约见仓库根 `docs/porting-spec.md`�
 - 核心层 `QAppCore`、状态层 `StudyStore`、SQLite 持久化、严格 JSON 解析/校验/导出、搜索与 49 个 SPM 单测**已完成并在 Linux Swift 6.0.3 工具链上实际运行通过**；本次 UI 任务未改动核心语义。
 - **完整 SwiftUI 界面已实现**（24 个 App Swift 源文件）：原生 Miuix 组件层、iPhone/iPad 响应式工作区、学习页、题库/收藏页、题目目录、书签菜单、长按管理菜单、重命名/移除/导入/创建题单弹层、Markdown+LaTeX、文件导入导出与深浅色。
 - Miuix token 由 canonical `design/miuix-tokens.json` 生成 `QApp/Miuix/MiuixTokens.swift`（**生成物，不要手改**）。两端一致性由 `bash scripts/check-miuix-tokens.sh` 校验；本次使用的派生色包含 `glassStroke` / `glassHighlight` / `press`。
-- 本机是 Linux，没有 Xcode / iOS 模拟器：**未执行 `xcodebuild`、未编译/类型检查 SwiftUI 视图、未在模拟器或真机运行、未运行 `actool` 与 XCUITest**。已执行的真实验证：全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查（见[验证](#验证)）。
+- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51917807637)（`macos-26`，run `51917807637`）对 Q-App-Swift commit `335290d` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（由 root 触发并反馈）。**未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`**（见[验证](#验证)）。
 - 本次不 git commit（由 root 统一处理）；`.gitignore` 已忽略 `.build/`、构建产物、`DerivedData/` 与本地 `library.db`。
 
 ## 功能
@@ -176,7 +176,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 验证
 
-以下均为本机（Linux，无 Xcode）实际执行结果：
+以下除 CI 一行外，均为本机（Linux，无 Xcode）实际执行结果：
 
 | 检查 | 命令 | 结果 |
 | --- | --- | --- |
@@ -188,15 +188,15 @@ cd .. && bash scripts/check-miuix-tokens.sh
 | 核心编译 + 49 个单测 | `./scripts/run_core_tests.sh` | `Executed 49 tests, with 0 failures (0 unexpected)`；`swift test` 无编译 error |
 | 工程生成 | `ruby scripts/generate_xcodeproj.rb` | QApp 24 个 Swift 源 + 1 个资源；QAppTests 6 个核心测试 + 1 个 App 测试 |
 | 工程静态校验 | `ruby scripts/verify_xcodeproj.rb` | 全部 `ok`，退出码 0（target/配置/本地包/源与资源完整性/scheme/资源/AccentColor 对齐） |
+| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51917807637)（`macos-26`）run `51917807637`，Q-App-Swift commit `335290d` | `xcodebuild BUILD SUCCEEDED`（QApp target；由 root 触发并反馈，本机 Linux 无法复现） |
 
-**未验证（当前环境没有 Xcode / iOS 模拟器 / 真机）**：
+**未验证 / 仅本机静态或逻辑验证的部分（本机没有 Xcode / iOS 模拟器 / 真机）**：
 
-- `xcodebuild` 构建、SwiftUI 视图的类型检查/链接、`actool` 资源编译、iOS 模拟器/真机启动与交互；
-- 所有 SwiftUI 视图（`QApp/Views/**`、`QApp/Miuix/Miuix*` 中除生成 token 之外的部分、`QAppApp`）**只做了 `swiftc -parse` 语法解析**，没有经过 Swift 类型检查。虽然 API 选用保守且面向 iOS 17，仍可能在首次 Xcode 构建时出现需要微调的 SwiftUI API/重载/隔离问题；
-- Edge-to-Edge 在设备上的实际安全区数值、旋转、键盘、深浅色、字号动态缩放等运行时表现；
+- iOS 模拟器/真机启动与交互、手势/滚动/键盘的运行时行为、XCUITest/手工 UI 流程、`QAppTests`（含 `AppSmokeTests`）均**未执行**；CI 反馈的是 `QApp` 的 Xcode 构建成功，未提供模拟器或测试结果。CI 通过后本仓库源码未再改动（仅 README 与工程文件再生成，由 root 重新触发 CI 确认）。
+- 本机所有 SwiftUI 视图（`QApp/Views/**`、`QApp/Miuix/Miuix*` 中除生成 token 之外的部分、`QAppApp`）只做了 `swiftc -parse`；其 Swift 类型检查与现实设备表现以 CI 构建和后续模拟器验证为准。
+- Edge-to-Edge 在设备上的实际安全区数值、滚动穿透顶栏/底栏效果、旋转、键盘、深浅色、字号动态缩放等运行时表现；
 - `.fileImporter` / `.fileExporter` 的真实文件选择/保存/取消回调、iCloud/安全作用域细节；
-- XCUITest 或手工 UI 验证（无障碍标识/标签按 spec 编写，但未在 Xcode 中运行）；
-- `QAppTests` 宿主测试（`AppSmokeTests`）未执行；`run_core_tests.sh` 覆盖的是 SPM 的 49 个核心测试。
+- 无障碍标识/标签按 spec 编写，但未在 Xcode/XCUITest 中运行验证；`run_core_tests.sh` 覆盖的是 SPM 的 49 个核心测试。
 
 ## 核心层（`QAppCore`）
 
@@ -284,7 +284,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
-- **未在 Xcode 构建或运行**（Linux 环境）：SwiftUI 视图仅通过 `swiftc -parse`；未做 Swift 类型检查、未编译 Asset Catalog、未在模拟器/真机运行。首次 Xcode 构建可能需要修正个别 SwiftUI API/重载/隔离细节；Edge-to-Edge 安全区、键盘、旋转、深浅色与文件选择器均未实机验证。不要把本 README 的静态检查当作构建成功。
+- **构建已验证、运行期未验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51917807637`，Q-App-Swift commit `335290d`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均未实机验证；`QAppTests` 未执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。
 - 列表使用 SwiftUI `ScrollView + LazyVStack`；分页哨兵在 iOS 上通过 `onAppear` 触发加载下一页，属于常规但未实机验证的懒加载行为；极少数情况下需要轻微滚动才触发下一页。
