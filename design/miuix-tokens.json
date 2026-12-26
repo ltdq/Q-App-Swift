@@ -364,7 +364,12 @@
     "glassHighlightLight": "#99FFFFFF",
     "glassHighlightDark": "#66FFFFFF",
     "pressLight": "#0D000000",
-    "pressDark": "#1FFFFFFF"
+    "pressDark": "#1FFFFFFF",
+    "materialBlurPuredThin": 20,
+    "materialBlurActionBarLight": 40,
+    "materialBlurActionBarDark": 60,
+    "materialBlurPopup": 60,
+    "materialBlurDialog": 60
   },
   "motion": {
     "duration": {

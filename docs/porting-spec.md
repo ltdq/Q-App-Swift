@@ -1,6 +1,6 @@
 # Q&A 双端复刻规格（ArkTS ArkUI · SwiftUI）
 
-本文件是 Kotlin/Compose 参考实现（`Kotlin/`）到 HarmonyOS ArkTS（`ArkTS/`）与 iOS SwiftUI（`Swift/`）的共享行为契约。参考实现的代码、README 与 `Kotlin/captures/` 截图是最终依据；本文件记录容易被遗漏的规则。
+本文件是 Kotlin/Compose 参考实现（`Kotlin/`）到 HarmonyOS ArkTS（`ArkTS/`）与 iOS SwiftUI（`Swift/`）的共享行为契约。参考实现的代码、README 与 `captures/kotlin/` 截图是最终依据；本文件记录容易被遗漏的规则。
 
 ## 1. 范围与原则
 
@@ -19,7 +19,7 @@
 - 数据/模型/持久化：`Kotlin/shared/src/commonMain/kotlin/org/cy/qna/{Study,StudyModel,Questions,Library}.kt`。
 - UI：同目录 `{QnaApp,LessonPage,LibraryPanel,Library,Favorites,Directory,DirectoryMotion,PhoneBar,BookmarkMenu,BankDialogs,ImportDialog,RichText,StudyCard,Motion}.kt`；Android 入口 `Kotlin/app/src/main/kotlin/org/cy/qna/MainActivity.kt`。
 - 交互验收：`Kotlin/app/src/androidTest/kotlin/org/cy/qna/*.kt`、`Kotlin/shared/src/commonTest/kotlin/org/cy/qna/StudyTest.kt`。
-- 视觉参考：`Kotlin/captures/`。应用图标源：`Kotlin/app/src/main/res/drawable/ic_launcher_foreground.xml`、`docs/assets/app-icon-1024.png`。
+- 视觉参考：`captures/kotlin/`。应用图标源：`Kotlin/app/src/main/res/drawable/ic_launcher_foreground.xml`、`docs/assets/app-icon-1024.png`。
 
 ## 3. 数据模型
 
@@ -246,6 +246,6 @@ SearchHit{ bankId, id, heading, stem, detail, cursor }
 
 ## 10. 测试数据
 
-- 样例：`Kotlin/content/计算机组成原理.json`（173 题，4 选项，含 Markdown/LaTeX）。可用于测试资源，但不放入应用发布包（iOS test target/ArkTS rawfile 测试资源可接受，需在 README 说明）。
+- 样例：`examples/计算机组成原理.json`（173 题，4 选项，含 Markdown/LaTeX）。可用于测试资源，但不放入应用发布包（iOS test target/ArkTS rawfile 测试资源可接受，需在 README 说明）。
 - 边界用例：空 JSON 数组；字符串 type；未知 `id` 字段；重复题；含 145 道相同题干以覆盖分页；无 analysis/topic；0 题空题单；移除当前题后的顺延；长时间移除后空活跃状态。
 - 交互测试脚本逻辑见 Kotlin 的 `app/src/androidTest`，可逐条在两端手工/Preview 验证。若为两端写自动化测试，优先纯逻辑单测；UI 自动化可按平台能力补充。

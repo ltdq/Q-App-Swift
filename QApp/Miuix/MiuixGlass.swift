@@ -1,8 +1,11 @@
 import SwiftUI
 
 enum MiuixGlassMaterial {
+    /// 对应原厂 puredThinGlass（20dp 模糊）：浮动栏/导航栏/侧栏/图标按钮。
     case ultraThin
+    /// 对应原厂 popupViewGlass / dialogGlass（60dp 模糊）：弹层/对话框/浮层。
     case regular
+    /// 原厂 GlassCard/输入框不在表面内模糊背景：只保留半透明填充与描边。
     case none
 }
 

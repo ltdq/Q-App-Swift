@@ -7,7 +7,7 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 - 核心层 `QAppCore`、状态层 `StudyStore`、SQLite 持久化、严格 JSON 解析/校验/导出、搜索与 49 个 SPM 单测**已完成并在 Linux Swift 6.0.3 工具链上实际运行通过**；本次 UI 任务未改动核心语义。
 - **完整 SwiftUI 界面已实现**（24 个 App Swift 源文件）：原生 Miuix 组件层、iPhone/iPad 响应式工作区、学习页、题库/收藏页、题目目录、书签菜单、长按管理菜单、重命名/移除/导入/创建题单弹层、Markdown+LaTeX、文件导入导出与深浅色。
 - Miuix token 由 canonical `design/miuix-tokens.json` 生成 `QApp/Miuix/MiuixTokens.swift`（**生成物，不要手改**）。两端一致性由 `bash scripts/check-miuix-tokens.sh` 校验；本次使用的派生色包含 `glassStroke` / `glassHighlight` / `press`。
-- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51919859730)（`macos-26`，run `51919859730`）对 Q-App-Swift commit `17ed732` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（此前对 `335290d`、`c97a51a`、`a0ea6c5`、`ffee31e`、`177388f` 亦均通过）。**Actions 仅用于 CI 编译**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
+- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51929195348)（`macos-26`，run `51929195348`）对 Q-App-Swift commit `e2aa552` 构建 iphoneos Release 并产出未签名 IPA artifact，结果 `BUILD SUCCEEDED`（此前 `335290d`…`2607ac1` 的 Xcode 构建亦均通过）。**Actions 仅用于 CI 编译与产出未签名 IPA**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
 - 本次不 git commit（由 root 统一处理）；`.gitignore` 已忽略 `.build/`、构建产物、`DerivedData/` 与本地 `library.db`。
 
 ## 功能
@@ -59,7 +59,7 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 - 背景层铺到屏幕四边，状态栏与 home indicator 后面是页面表面色/顶栏玻璃，不出现白色条带：
   - 根背景 `MiuixColors.surface.ignoresSafeArea()`；学习页与题库页背景 `MiuixTheme.surface.ignoresSafeArea()`；学习页顶栏材质背景 `.ignoresSafeArea(edges: .top)`（覆盖状态栏区域）；对话框与底部弹层的遮罩 `.ignoresSafeArea()`；底部弹层玻璃底色再叠一层 `sheetFill.ignoresSafeArea(edges: .bottom)`（覆盖 home indicator 区域）。
   - 可交互内容不进入不可点区域：根 `GeometryReader` 不再整体忽略安全区，它的 `safeAreaInsets`（根布局跨越安全区时非零）被下发给顶栏、内容、底栏、侧栏、工具栏、toast、弹层与弹出菜单；若根布局已位于安全区内则这些值为 0，内容直接沿用 SwiftUI 原生安全区，不会重复留白。`.ignoresSafeArea` 只出现在背景/遮罩/顶栏材质与弹层底色上，不作用于按钮、列表行、输入框等可点内容。
-- 学习页（手机与平板）：滚动内容顶部留白 = `topInset + 56pt + 8pt`，底部留白 = `bottomInset + 100pt`；半透明玻璃顶栏（`.ultraThinMaterial` + `barFill` + 底部分割线）覆盖在 `topInset + 56pt` 高度上；滚动时卡片从顶栏下穿过。即使根布局在安全区内（`topInset = 0`），顶栏背景也会伸进状态栏区域，标题与书签/目录按钮仍在安全区内。
+- 学习页（手机与平板）：滚动内容顶部留白 = `topInset + 56pt + 8pt`，底部留白 = `bottomInset + 100pt`；半透明玻璃顶栏（`.thinMaterial` + `barFill` + 底部分割线，近似原厂 actionBarMask 较重的模糊）覆盖在 `topInset + 56pt` 高度上；滚动时卡片从顶栏下穿过。即使根布局在安全区内（`topInset = 0`），顶栏背景也会伸进状态栏区域，标题与书签/目录按钮仍在安全区内。
 - 手机底栏（导航胶囊 + 操作胶囊）浮在页面之上：底边距 = `bottomInset + 10pt`，位于 home indicator 上方；学习页/题库页滚动内容底部留白 = `bottomInset + 100pt`，最后一行不会被底栏遮住；底栏后方与 home indicator 区域继续显示页面表面色。
 - 平板：侧栏顶部 = `topInset + 8pt`、首边距 = `leadingInset + 12pt`、高 = 可用高减顶部与底部安全区再减 8/12 边距；右下浮动工具栏右边距 = `trailingInset + 12pt`、底边距 = `bottomInset + 12pt`；折叠后的 44 圆形按钮与标题同排且不压状态栏；横屏刘海安全区参与左右留白与正文（≤ 820pt）居中。
 - 弹层/浮层：`MiuixSheet` 背景贴屏幕底边（含 home indicator 区域），内容通过 `bottomInset` 留在其上方；`MiuixPopup` 的位置被限制在 `topInset/bottomInset` 安全范围内，靠近底部自动向上翻转；`MiuixDialog` 在可用区域居中并可按 `bottomInset` 上移，遮罩铺满整屏；toast 底边距在底栏/浮动工具栏之上。
@@ -84,15 +84,15 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 | 文件 | 组件 | 说明 |
 | --- | --- | --- |
 | `MiuixTokens.swift` | 生成 token | 由 `scripts/generate_miuix_tokens.py` 生成，勿手改 |
-| `MiuixGlass.swift` | `MiuixGlassSurface` / `MiuixGlassBackground` / `MiuixGlassCapsule` / `MiuixGlassCircle` / `MiuixDivider` / `MiuixPressableStyle` | 系统材质（`.ultraThinMaterial`/`.regularMaterial`）+ 派生填充（`cardFill`/`barFill`/`sheetFill`/`dialogFill`…）+ `glassStroke` 描边 + `glassHighlight` 高光 + 低对比阴影；按下态用缩放/透明度与 `press` 覆盖层；连续圆角 |
-| `MiuixCard.swift` | `MiuixCard` | 20pt 圆角玻璃卡，可选点击/按下态 |
+| `MiuixGlass.swift` | `MiuixGlassSurface` / `MiuixGlassBackground` / `MiuixGlassCapsule` / `MiuixGlassCircle` / `MiuixDivider` / `MiuixPressableStyle` | 按原厂材质映射使用原生 Material：导航/浮动栏/图标按钮/侧栏 `.ultraThinMaterial`（≈puredThin 20dp）、弹层/对话框/浮层 `.regularMaterial`（≈popup/dialog 60dp）、顶栏 `.thinMaterial`（≈actionBarMask 40dp，近似）；卡片、列表行、搜索框按原厂不叠加 Material，仅用派生填充（`cardFill`/`searchFieldFill`/`barFill`/`sheetFill`/`dialogFill`…）+ `glassStroke` 描边 + `glassHighlight` 高光 + 低对比阴影；按下态用缩放/透明度与 `press` 覆盖层；连续圆角 |
+| `MiuixCard.swift` | `MiuixCard` | 20pt 圆角卡（半透明填充 + 描边 + 阴影，不背景模糊，对齐原版 GlassCard），可选点击/按下态 |
 | `MiuixTheme.swift` | `MiuixTheme`、`MiuixIcon`/`MiuixIconSizes`、`MiuixText`、`MiuixSelectableTextModifier`、`MiuixFrameReporter`、无障碍小工具 | 语义色别名（ink/muted/accent/error/surface/disabledInk）、字阶/行距/弹簧映射、图标封装、文本选择与坐标回报 |
 | `MiuixButtons.swift` | `MiuixIconButton`、`MiuixPillButton`、`MiuixDialogButtons` | 44pt 图标按钮（可选玻璃圆底）、primary/secondary/destructive/text 胶囊按钮（含禁用色）、等宽按钮行 |
 | `MiuixControls.swift` | `MiuixSearchField`、`MiuixTextField`、`MiuixSegmentedTabs`、`MiuixRadio`、`MiuixCheckbox` | 放大镜/占位/清空/搜索键、单行输入框、胶囊轨道 + `matchedGeometryEffect` 选中指示、单选圈与勾选圆点 |
 | `MiuixNavigation.swift` | `MiuixNavigationItem`、`MiuixNavigationBar`、`MiuixFloatingToolbar` | 44/56pt 胶囊底栏（选中胶囊 + `.isSelected`）、浮动工具栏玻璃底 |
 | `MiuixOverlays.swift` | `MiuixDialog`、`MiuixSheet`、`MiuixPopup`、`MiuixMenuItem`、`MiuixPopupDivider`、`MiuixPopupMetrics`、`MiuixToast`、`MiuixSidePanel` | 遮罩 + 32 圆角/24 内边距对话框；底部弹层（拖拽条、标题/关闭、28 顶圆角、比例高度）；锚定浮层（16pt 间距、空间不足向上翻转、避开安全区）；菜单项（图标/chevron/勾选/危险色/禁用）；侧栏 28 圆角/折叠 44 圆形按钮与内容裁剪淡出 |
 
-与 Miuix 上游的差异：Compose 的 AGSL/RuntimeShader 玻璃着色器无法复用，改用系统材质 + 半透明 token 填充 + 描边/高光 + 阴影近似；侧栏折叠/展开与指示胶囊用 SwiftUI `matchedGeometryEffect`/spring 动画；不覆盖 Miuix 上游全部组件，只实现 Q&A 所需子集。侧栏分组 chevron 旋转与折叠用 `MiuixDurations.sectionChevron`（`easeInOut`），其余展开/切换/浮层动效走 `MiuixSprings` 的 response/damping；`MiuixDurations`/`MiuixDelays` 的其余时长与延迟未直接使用。
+与 Miuix 上游的差异：Compose 的 AGSL/RuntimeShader 玻璃着色器无法直接复用；按“原生等价优先”原则，SwiftUI 用系统 Material（`ultraThin`/`thin`/`regular`）与半透明 token 填充 + 描边/高光 + 阴影近似，不对卡片/搜索框叠加 Material，不引入自定义 Metal 着色器（`MiuixGlass.materialBlur*` 仅作为原厂参数记录供两端对齐）；侧栏折叠/展开与指示胶囊用 SwiftUI `matchedGeometryEffect`/spring 动画；不覆盖 Miuix 上游全部组件，只实现 Q&A 所需子集。侧栏分组 chevron 旋转与折叠用 `MiuixDurations.sectionChevron`（`easeInOut`），其余展开/切换/浮层动效走 `MiuixSprings` 的 response/damping；`MiuixDurations`/`MiuixDelays` 的其余时长与延迟未直接使用。
 
 ## 目录结构
 
@@ -147,21 +147,22 @@ Swift/
 
 ### 本地真机测试（Apple ID 个人团队）
 
-GitHub Actions（`ltdq/iOS-builer`）**只做 CI 编译**（`xcodebuild build`，不签名、不跑模拟器/真机、不运行测试）；运行期验证在开发者本地设备用 Apple ID 完成：
+GitHub Actions（`ltdq/iOS-builer`）**只做 CI 编译与未签名 IPA 产出**（`xcodebuild -sdk iphoneos -configuration Release`，不签名、不跑模拟器/真机、不运行测试）；运行期验证在开发者本地设备用 Apple ID 完成：
 
 1. 在 Xcode 打开 `QApp.xcodeproj`，选中 `QApp` target → **Signing & Capabilities**，勾选 **Automatically manage signing**，Team 选择你的 Apple ID 个人团队（Personal Team）。工程没有写死 `DEVELOPMENT_TEAM`；若提示 bundle id 已被占用，可临时改成自己的唯一 id（如 `com.<name>.qna`）后重新构建。
-2. 用数据线连接 iPhone/iPad，在设备上信任开发者证书；iOS 16+ 需在“设置 → 隐私与安全性 → 开发者模式”中开启开发者模式并重启。
+2. 用数据线连接 iPhone/iPad，在设备上信任开发者证书；iOS 16+ 需在“设置 → 隐私与安全性 → 开发者模式”中开启开发者模式并重启。**没有数据线时**：若本机 Xcode 26 带 Device Hub，可在 Mac 与 iPhone 连接同一 Wi-Fi 后，打开 Xcode → Open Developer Tool → Device Hub → 工具栏 `+` → “Pair Nearby Device…”，按提示在 iPhone 上允许配对并开启开发者模式（首次配对时 iPhone 才可能出现开发者模式入口）；配对后即可把 iPhone 选作运行目标无线运行。更早的 Xcode（或附近配对不可用）仍需要先用 USB 完成一次性配对，之后在 Devices and Simulators 勾选 Connect via network 才可无线使用。
 3. 在 Xcode 选择该设备运行（⌘R）。免费 Personal Team 的签名有效期为 7 天，过期后重新运行即可。
 4. 也可以先用 ⌘U 在模拟器/真机跑 `QAppTests`，再手工走 spec §7 的功能路径；本仓库没有 XCUITest。
-5. 触发 CI 编译（不用于运行期测试）：
+5. 触发 CI 并下载未签名 IPA artifact（CI 不用于运行期测试）：
 
 ```sh
 gh workflow run ios-build.yml -R ltdq/iOS-builer
 gh run list -R ltdq/iOS-builer --workflow ios-build.yml --limit 5
+gh run download <run-id> -R ltdq/iOS-builer -n Q-App-<commit-sha>-unsigned-ipa
 gh run view <run-id> -R ltdq/iOS-builer --log-failed
 ```
 
-CI 每次解析 `ltdq/Q-App-Swift` 指定 ref 的最新提交，成功编译后用 marker cache 记住 commit，默认不重复构建；可用 `-f force=true` 强制重建。`QAppCore/.build` 与 `DerivedData` 跨运行缓存。
+CI 每次解析 `ltdq/Q-App-Swift` 指定 ref 的最新提交，执行 iphoneos Release 构建并把 `Payload/QApp.app` 打包为 `Q-App-<sha>-unsigned.ipa`（附 `README.txt`）上传为 artifact；每次手动触发都会重新构建并产出新 artifact，不再用 marker 跳过。`QAppCore/.build` 与 `DerivedData` 跨运行缓存。IPA 未签名，不能直接安装；请按上面的个人 Apple ID 方式在本地签名后安装（Xcode 真机运行或本地重签工具）。
 
 ### 新增/删除 Swift 文件后
 
@@ -206,7 +207,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 | 核心编译 + 49 个单测 | `./scripts/run_core_tests.sh` | `Executed 49 tests, with 0 failures (0 unexpected)`；`swift test` 无编译 error |
 | 工程生成 | `ruby scripts/generate_xcodeproj.rb` | QApp 24 个 Swift 源 + 1 个资源；QAppTests 6 个核心测试 + 1 个 App 测试 |
 | 工程静态校验 | `ruby scripts/verify_xcodeproj.rb` | 全部 `ok`，退出码 0（target/配置/本地包/源与资源完整性/scheme/资源/AccentColor 对齐） |
-| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51919859730)（`macos-26`）run `51919859730`，Q-App-Swift commit `17ed732`；另 `335290d`、`c97a51a`、`a0ea6c5`、`ffee31e`、`177388f` 也已通过 | `xcodebuild BUILD SUCCEEDED`（QApp target；由 `gh workflow run` 触发，本机 Linux 无法复现） |
+| 真实 Xcode 构建与 IPA（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51929195348)（`macos-26`）run `51929195348`，Q-App-Swift commit `e2aa552`；另 `335290d`…`2607ac1` 也已通过 | `xcodebuild BUILD SUCCEEDED`；产物 `Q-App-e2aa552…-unsigned-ipa`（含 `Q-App-…-unsigned.ipa`；未签名，需本地 Apple ID 重签） |
 
 **未验证 / 仅本机静态或逻辑验证的部分（本机没有 Xcode / iOS 模拟器 / 真机）**：
 
@@ -312,6 +313,6 @@ cd .. && bash scripts/check-miuix-tokens.sh
 - Edge-to-Edge 未在真机/模拟器验证：根 `GeometryReader.safeAreaInsets` 在 iOS 17/18 上的实际取值、键盘弹出时 `size`/`safeAreaInsets` 的变化、横屏刘海、iPad 分屏与旋转下的布局均需 Xcode 运行确认；顶栏材质背景通过 `.ignoresSafeArea(edges: .top)` 延伸进状态栏。若实机上根布局跨越安全区且 `safeAreaInsets` 非零，按 insets 手动留白；若根布局已在安全区内（insets 为 0），内容沿用原生安全区、背景单独延伸，不应重复 inset。
 - 名称可任意（允许重名/含 `/`）；导出默认文件名直接用名称 + `.json`，极端字符由系统保存面板处理。
 - 数据库只有初始 schema（`CREATE TABLE IF NOT EXISTS`），无版本迁移表；`library.db` 位于 Application Support，测试使用 `:memory:` 或临时路径。
-- 示例题库不随应用分发；测试内联构造数据，另有两个可选核心测试读取 `../Kotlin/content/计算机组成原理.json`（缺失/不可读时跳过）。
+- 示例题库不随应用分发；测试内联构造数据，另有两个可选核心测试读取 `../examples/计算机组成原理.json`（缺失/不可读时跳过）。
 - `QAppTests/AppSmokeTests.swift` 仅 Xcode 可运行，Linux 未执行；本次未改动 `QAppTests`。
 - 本机 `.build/` 等构建产物已被 `Swift/.gitignore` 忽略；未做 git commit。

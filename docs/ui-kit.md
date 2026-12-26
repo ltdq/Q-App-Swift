@@ -1,6 +1,6 @@
 # Q&A 双端 UI 套件与版式备忘
 
-本文件把 `Kotlin/captures/` 的关键尺寸/颜色量出来，供 ArkUI 与 SwiftUI 对齐。截图为 2x 像素，数值换算成逻辑单位（vp/pt）；以原生视觉近似为目标，不追求像素级一致。
+本文件把 `captures/kotlin/` 的关键尺寸/颜色量出来，供 ArkUI 与 SwiftUI 对齐。截图为 2x 像素，数值换算成逻辑单位（vp/pt）；以原生视觉近似为目标，不追求像素级一致。
 
 **Token 以 `design/miuix-tokens.json` 与 `docs/miuix-native.md` 为准。** 下表中的颜色/圆角/字号是参考截图测量值或早期近似；一旦与 Miuix token 冲突，使用 canonical token（例如主色用 `MiuixColors.primary` = `#3482FF`，错误色用 `error` = `#E94634`，卡片圆角用 `MiuixShape.card` = 20，间距/尺寸用 `MiuixSpacing`/`MiuixSizes`/`MiuixAppTokens`）。业务界面不得硬编码 token 值。
 

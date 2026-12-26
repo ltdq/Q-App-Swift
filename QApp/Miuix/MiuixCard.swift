@@ -47,7 +47,7 @@ struct MiuixCard<Content: View>: View {
                 MiuixGlassBackground(
                     radius: radius,
                     fill: MiuixColors.cardFill,
-                    material: .ultraThin,
+                    material: .none,
                     elevation: MiuixGlass.low
                 )
             }

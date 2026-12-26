@@ -152,7 +152,7 @@ struct DirectoryRow: View {
                 MiuixGlassBackground(
                     radius: MiuixShape.card,
                     fill: MiuixColors.cardFill,
-                    material: .ultraThin,
+                    material: .none,
                     elevation: MiuixGlass.low
                 )
             }

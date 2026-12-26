@@ -90,7 +90,8 @@ struct StudyPage: View {
         .frame(maxWidth: .infinity)
         .background {
             ZStack {
-                Rectangle().fill(.ultraThinMaterial)
+                // 顶栏对齐原厂 actionBarMask（比 puredThin 更重）；SwiftUI 用 .thinMaterial 近似。
+                Rectangle().fill(.thinMaterial)
                 Rectangle().fill(MiuixColors.barFill)
             }
             // 只让顶栏背景延伸进状态栏区域；标题与按钮仍在安全区内。

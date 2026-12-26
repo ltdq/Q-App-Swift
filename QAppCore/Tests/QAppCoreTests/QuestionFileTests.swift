@@ -396,7 +396,7 @@ final class QuestionFileTests: XCTestCase {
             .deletingLastPathComponent()
             .deletingLastPathComponent()
         let sampleURL = swiftRoot
-            .appendingPathComponent("../Kotlin/content/计算机组成原理.json")
+            .appendingPathComponent("../examples/计算机组成原理.json")
             .standardizedFileURL
         guard FileManager.default.fileExists(atPath: sampleURL.path),
               let source = try? String(contentsOf: sampleURL, encoding: .utf8) else {

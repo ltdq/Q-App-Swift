@@ -224,6 +224,12 @@ public enum MiuixGlass {
     public static let strokeLightShadowAlpha: Double = 0.1
     public static let strokeDarkHighlightAlpha: Double = 0.4
     public static let strokeDarkShadowAlpha: Double = 0.1
+    // 上游 GlassMaterials 的原生材质模糊半径（vp）：PuredThin 20 / ActionBarMask 40(浅)·60(深) / Popup·Dialog 60。
+    public static let materialBlurPuredThin: Double = 20
+    public static let materialBlurActionBarLight: Double = 40
+    public static let materialBlurActionBarDark: Double = 60
+    public static let materialBlurPopup: Double = 60
+    public static let materialBlurDialog: Double = 60
     public static let low = MiuixShadow(alpha: 0.05, offsetX: 0, offsetY: 0, radius: 44)
     public static let regular = MiuixShadow(alpha: 0.05, offsetX: 0, offsetY: 2, radius: 64)
     public static let float = MiuixShadow(alpha: 0.05, offsetX: 0, offsetY: 0, radius: 24)

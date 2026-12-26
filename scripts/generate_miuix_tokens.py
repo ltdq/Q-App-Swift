@@ -183,6 +183,12 @@ public enum MiuixGlass {{
     public static let strokeLightShadowAlpha: Double = {swift_number(TOKENS['glass']['strokeLightShadowAlpha'])}
     public static let strokeDarkHighlightAlpha: Double = {swift_number(TOKENS['glass']['strokeDarkHighlightAlpha'])}
     public static let strokeDarkShadowAlpha: Double = {swift_number(TOKENS['glass']['strokeDarkShadowAlpha'])}
+    // 上游 GlassMaterials 的原生材质模糊半径（vp）：PuredThin 20 / ActionBarMask 40(浅)·60(深) / Popup·Dialog 60。
+    public static let materialBlurPuredThin: Double = {swift_number(TOKENS['glass']['materialBlurPuredThin'])}
+    public static let materialBlurActionBarLight: Double = {swift_number(TOKENS['glass']['materialBlurActionBarLight'])}
+    public static let materialBlurActionBarDark: Double = {swift_number(TOKENS['glass']['materialBlurActionBarDark'])}
+    public static let materialBlurPopup: Double = {swift_number(TOKENS['glass']['materialBlurPopup'])}
+    public static let materialBlurDialog: Double = {swift_number(TOKENS['glass']['materialBlurDialog'])}
 {chr(10).join(shadow_lines)}
 }}
 
