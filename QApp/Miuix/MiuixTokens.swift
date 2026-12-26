@@ -188,6 +188,9 @@ public enum MiuixSizes {
     public static let searchFieldInsideVertical: CGFloat = 11
     public static let baseButtonInsideHorizontal: CGFloat = 16
     public static let baseButtonInsideVertical: CGFloat = 13
+    public static let textFieldFocusBorderWidth: CGFloat = 2
+    public static let searchFieldIconSize: CGFloat = 20
+    public static let searchFieldClearButtonSize: CGFloat = 36
 }
 
 public enum MiuixSpacing {
@@ -244,6 +247,7 @@ public enum MiuixDurations {
     public static let sheet: Double = 230
     public static let sheetAnswered: Double = 310
     public static let sectionChevron: Double = 220
+    public static let popupMorphBlur: Double = 200
 }
 
 public enum MiuixDelays {

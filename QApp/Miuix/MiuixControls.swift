@@ -22,7 +22,7 @@ struct MiuixSearchField: View {
 
     var body: some View {
         HStack(spacing: 6) {
-            MiuixIcon(systemName: "magnifyingglass", size: MiuixIconSizes.medium, color: MiuixTheme.muted)
+            MiuixIcon(systemName: "magnifyingglass", size: MiuixSizes.searchFieldIconSize, color: MiuixTheme.muted)
             ZStack(alignment: .leading) {
                 if text.isEmpty {
                     MiuixText(placeholder, style: MiuixTypography.body1, color: MiuixTheme.muted)
@@ -51,7 +51,7 @@ struct MiuixSearchField: View {
                     text = ""
                 } label: {
                     MiuixIcon(systemName: "xmark.circle.fill", size: 17, color: MiuixTheme.muted)
-                        .frame(width: 32, height: 32)
+                        .frame(width: MiuixSizes.searchFieldClearButtonSize, height: MiuixSizes.searchFieldClearButtonSize)
                         .contentShape(Circle())
                 }
                 .buttonStyle(MiuixPressableStyle(scale: 0.9, pressedOpacity: 0.6))
@@ -70,7 +70,7 @@ struct MiuixSearchField: View {
         }
         .overlay {
             RoundedRectangle(cornerRadius: MiuixShape.textField, style: .continuous)
-                .strokeBorder(MiuixTheme.accent, lineWidth: 2)
+                .strokeBorder(MiuixTheme.accent, lineWidth: MiuixSizes.textFieldFocusBorderWidth)
                 .opacity(focused ? 1 : 0)
                 .animation(.easeInOut(duration: Double(MiuixDurations.fast) / 1000), value: focused)
         }
@@ -133,7 +133,7 @@ struct MiuixTextField: View {
         }
         .overlay {
             RoundedRectangle(cornerRadius: MiuixShape.textField, style: .continuous)
-                .strokeBorder(MiuixTheme.accent, lineWidth: 2)
+                .strokeBorder(MiuixTheme.accent, lineWidth: MiuixSizes.textFieldFocusBorderWidth)
                 .opacity(focused ? 1 : 0)
                 .animation(.easeInOut(duration: Double(MiuixDurations.fast) / 1000), value: focused)
         }

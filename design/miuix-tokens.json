@@ -283,7 +283,10 @@
     "searchFieldInsideHorizontal": 12,
     "searchFieldInsideVertical": 11,
     "baseButtonInsideHorizontal": 16,
-    "baseButtonInsideVertical": 13
+    "baseButtonInsideVertical": 13,
+    "textFieldFocusBorderWidth": 2,
+    "searchFieldIconSize": 20,
+    "searchFieldClearButtonSize": 36
   },
   "spacing": {
     "pageHorizontal": 12,
@@ -379,7 +382,8 @@
       "standard": 210,
       "sheet": 230,
       "sheetAnswered": 310,
-      "sectionChevron": 220
+      "sectionChevron": 220,
+      "popupMorphBlur": 200
     },
     "delay": {
       "swapFadeIn": 110,

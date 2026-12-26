@@ -47,10 +47,10 @@ python3 Swift/scripts/generate_miuix_tokens.py
 ### 玻璃与 AGSL 边界（原生等价优先）
 
 - 上游 `miuix-glass` 用 AGSL RuntimeShader 叠加多层模糊、颜色混合（PlusDarker/SoftLight/HardLight）、边缘高光与阴影；无 AGSL 时有 fallback。它不是一个可直接在原生端复用的着色器。
-- ArkTS（API 26 SDK）：未发现公开的自定义 runtime shader 接口；原生等价为 `backdropBlur` / `backgroundBlurStyle` / `visualEffect(Filter)`，以及 API 12+ 的 `linearGradientBlur`（线性渐变前景模糊）。实际实现用原生 blur/material，不伪造 AGSL 代码。
+- ArkTS（API 26 SDK）：未发现公开的自定义 runtime shader 接口；原生等价为 `backdropBlur` / `backgroundBlurStyle` / `visualEffect(Filter)`。API 12+ 的 `linearGradientBlur` 只作用于组件前景内容，不能做背景渐进模糊；曾用于目录列表顶部做近似，但滚动时会错误模糊可见行并显著拖慢首帧，已移除。实际只用原生 blur/material，不伪造 AGSL 代码。
 - SwiftUI（iOS 17+）：平台有 Metal `Shader`，但按“原生等价优先”仍使用系统 Material；不引入自定义 Metal 着色器。`.ultraThinMaterial` ≈ PuredThin，`.regularMaterial` ≈ Popup/Dialog，顶栏 `.thinMaterial` 近似 ActionBarMask（系统 Material 无逐像素半径控制）。
-- 材质模糊半径已进入 token（上节）；ArkTS 使用原厂数值（PuredThin 20、Popup/Dialog 60、顶栏浅色 40；顶栏深色 60 仍为近似待调）。卡片、列表行、搜索框按原厂 `GlassCard`/`GlassTextField` **不自身模糊背景**，只保留半透明填充/描边/阴影；SwiftUI 对应组件 `material: .none`。
-- 目录 BottomSheet 的 header 浮动 + 滚动渐进模糊、搜索框聚焦描边等按各端实现能力使用原生方案，具体参数与未移植差异记录在各端 README。原生组件混搭时统一走 `MiuixGlass*`/Material 语义 token，不再为单个组件手写不同模糊或填充。
+- 材质模糊半径已进入 token（上节）；ArkTS 实际使用 PuredThin 20（导航栏/浮动工具栏/侧栏）、Popup/Dialog/Sheet 60、顶栏浅色 40；深色 60 与玻璃图标按钮 20 的独立材质因性能未启用/为近似。卡片、列表行、搜索框按原厂 `GlassCard`/`GlassTextField` **不自身模糊背景**，只保留半透明填充/描边/阴影；SwiftUI 对应组件 `material: .none`，导航/按钮 `.ultraThinMaterial`、顶栏 `.thinMaterial`、弹层 `.regularMaterial`。
+- 目录 BottomSheet：ArkTS 用原生 `backdropBlur` 60 + `sheetFill` + 描边/高光/阴影；列表/内容延伸到屏幕底边，用 `contentEndOffset(bottomInset+12)` 保留滚动余量；搜索框/输入框聚焦时加 2vp primary 边框（130ms）。**未实现**上游 header 悬浮 + AGSL 渐进背景模糊（平台无等价公开 API，前景近似已撤回）；SwiftUI 同样无渐进模糊，且未移植目录整卡 morph/共享元素层。原生组件混搭时统一走 `MiuixGlass*`/Material 语义 token，不再为单个组件手写不同模糊或填充。
 
 ## 2. 原生组件层（两端对应）
 
@@ -105,5 +105,6 @@ python3 Swift/scripts/generate_miuix_tokens.py
 ## 6. 资产与参考位置
 
 - 截图/录屏：`captures/kotlin/`（Kotlin 参考）与 `captures/arkts/`（ArkTS 验证）；不随源码仓库提交。
-- 示例 JSON：`examples/计算机组成原理.json`（173 题）与 `examples/smoke.json`（5 题）；Kotlin androidTest 与 Swift 可选样例测试读取工作区 `../examples`。
+- 示例 JSON：`examples/计算机组成原理.json`（173 题）与 `examples/smoke.json`（5 题）；ArkTS 核心自测与 Swift 可选样例测试读取工作区 `../examples`。
 - 说明文档：`docs/`（本文件、`porting-spec.md`、`ui-kit.md`）；Kotlin 参考源码在 `Kotlin/`，构建缓存与测试输出不入库。
+- 参考版本：Q-App-Kotlin 已更新到 `057c9f0`（新增考试模式/题库分类/资源化与新的 `QuestionTransition` 等）。本轮 ArkTS/Swift 只对齐了与反馈相关的目录整卡/即时起飞/讲解收起/Sheet/搜索框；新版 Kotlin 的考试功能等尚未同步到两端。

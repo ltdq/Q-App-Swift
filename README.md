@@ -303,7 +303,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
-- **跨端差异（平行翻页对齐后更新）**：翻页两端已统一为平行式。学习页切题均为新旧页同时整宽反向移动、无覆盖/淡出，使用同一弹簧 `MiuixSprings.question`（0.31/0.95）：ArkTS 以 `MiuixNavParallel` + 旧页静态快照实现，SwiftUI 以 `AnyTransition.asymmetric(.move(edge:))` 实现；前进时新页自右侧滑入、旧页向左滑出，后退反向。手机学习↔题库切换两端均为双页整宽平行位移（`MiuixSprings.page`）。从题库页选择/打开搜索结果时由外层页面滑动接管、学习页内部不再叠加滑动的抑制逻辑三端对应（Kotlin `inLibrary` / ArkTS `suppressNav` / SwiftUI `suppressQuestionSlide`）；侧栏切库、搜索结果打开（平板）与目录跳转仍播放学习页内部平行切题。**当前剩余跨端差异仅剩 SwiftUI 端尚未实现的增强项**：ArkTS 的“题库/题单行名称 ↔ 学习页标题”“搜索结果题干 ↔ 学习页题干”共享元素飞行层（SwiftUI 未实现，`MiuixSprings.shared` 已生成供后续使用），以及 TabRow/目录 morph 等局部形变动画未在 SwiftUI 逐一复刻；这些差异不影响交互与布局语义。
+- **跨端差异（参考 Kotlin `057c9f0` 更新后）**：翻页两端已统一为平行式：学习页切题均为新旧页同时整宽反向移动、无覆盖/淡出（`MiuixSprings.question` 0.31/0.95）；手机学习↔题库切换为双页整宽平行位移（`MiuixSprings.page` 0.24/0.95）；选库/打开搜索结果由外层滑动接管（`suppressQuestionSlide`）。SwiftUI 已对齐原生材质映射（卡片/行不叠 Material、顶栏 `.thinMaterial`、Glass 圆角/填充/描边/高光）、搜索框/输入框 2pt primary 聚焦描边（130ms）与创建题单/目录 sheet 的默认收起动画。**未在 SwiftUI 复刻的 ArkTS 增强**：“题库/题单行名称 ↔ 学习页标题”“搜索结果题干 ↔ 学习页题干”共享元素飞行层、目录整卡 morph/选项渐隐/行让位、讲解 200ms 收起动画、目录列表延伸到底部安全区下方；两端均无 AGSL 渐进背景模糊。**新版 Kotlin 的考试模式（Exam）、题库分类与资源化等也尚未同步到 ArkTS/Swift**。这些差异不影响当前交互与布局语义。
 - **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51919859730` / Q-App-Swift `17ed732`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。
