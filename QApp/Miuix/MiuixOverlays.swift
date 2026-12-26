@@ -201,7 +201,6 @@ struct MiuixPopup<Content: View>: View {
         let rawX: CGFloat = horizontalAlignment == .leading ? anchor.minX : anchor.maxX - width
         let maxX = max(margin, containerSize.width - width - margin)
         let x = min(max(rawX, margin), maxX)
-        let minY = topInset + margin
         let maxY = containerSize.height - bottomInset - margin
         let below = anchor.maxY + gap
         let above = anchor.minY - gap - height
