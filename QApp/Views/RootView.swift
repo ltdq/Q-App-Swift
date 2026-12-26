@@ -39,6 +39,7 @@ struct RootView: View {
 
             ZStack {
                 MiuixColors.surface
+                    .ignoresSafeArea()
                 if loaded {
                     workspaceContent(size: size, insets: insets, isWide: isWide, study: study, banks: banks)
                     overlayLayers(size: size, insets: insets, study: study)
@@ -73,10 +74,12 @@ struct RootView: View {
                 }
             }
         }
-        .ignoresSafeArea(.container, edges: .all)
+        .background {
+            MiuixColors.surface.ignoresSafeArea()
+        }
         .fileImporter(
             isPresented: $showImporter,
-            allowedContentTypes: [.json, .plainText, .text],
+            allowedContentTypes: [.json, .plainText, .text, .data],
             allowsMultipleSelection: false
         ) { result in
             handleImportSelection(result)
@@ -347,6 +350,7 @@ struct RootView: View {
                     confirmTitle: "导入",
                     requiresNonBlank: false,
                     initialName: draft.suggestedName,
+                    bottomInset: insets.bottom,
                     onCancel: { pendingImport = nil },
                     onConfirm: { name in confirmImport(draft: draft, name: name) }
                 )
@@ -364,6 +368,7 @@ struct RootView: View {
                     fieldIdentifier: "bankName",
                     confirmTitle: "保存",
                     initialName: target.name,
+                    bottomInset: insets.bottom,
                     onCancel: { workspace.renameTarget = nil },
                     onConfirm: { name in confirmRename(target: target, name: name) }
                 )
@@ -377,6 +382,7 @@ struct RootView: View {
             if let target = workspace.removeTarget {
                 RemoveConfirmDialog(
                     bank: target,
+                    bottomInset: insets.bottom,
                     onCancel: { workspace.removeTarget = nil },
                     onConfirm: { confirmRemove(target: target) }
                 )
@@ -393,6 +399,7 @@ struct RootView: View {
                     fieldLabel: "题单名称",
                     fieldIdentifier: "newListName",
                     confirmTitle: "创建",
+                    bottomInset: insets.bottom,
                     onCancel: { workspace.newListDialog = nil },
                     onConfirm: { name in confirmNameOnlyNewList(name: name, origin: origin) }
                 )
@@ -458,7 +465,7 @@ struct RootView: View {
     /// 书签按钮位于顶栏右侧两枚 44pt 按钮中靠左的一枚。
     private func bookmarkFallbackAnchor(width: CGFloat, topInset: CGFloat) -> CGRect {
         let button = MiuixSizes.topAppBarButton
-        let x = width - MiuixAppTokens.topAppBarHorizontalPadding - button * 2 - MiuixSpacing.listRowGap
+        let x = width - MiuixSizes.topAppBarHorizontalPadding - button * 2 - MiuixSpacing.listRowGap
         let y = topInset + (MiuixAppTokens.phoneNavigationHeight - button) / 2
         return CGRect(x: x, y: y, width: button, height: button)
     }

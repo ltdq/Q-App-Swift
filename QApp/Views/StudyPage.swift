@@ -37,7 +37,9 @@ struct StudyPage: View {
             topBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(MiuixTheme.surface)
+        .background {
+            MiuixTheme.surface.ignoresSafeArea()
+        }
     }
 
     private var topBar: some View {
@@ -76,7 +78,7 @@ struct StudyPage: View {
                 .buttonStyle(MiuixPressableStyle(scale: 0.9, pressedOpacity: 0.6))
                 .accessibilityLabel(Text("题目目录"))
             }
-            .padding(.trailing, contentTrailing + MiuixAppTokens.topAppBarHorizontalPadding)
+            .padding(.trailing, contentTrailing + MiuixSizes.topAppBarHorizontalPadding)
             .frame(height: MiuixAppTokens.phoneNavigationHeight)
         }
         .frame(maxWidth: .infinity)
@@ -85,6 +87,8 @@ struct StudyPage: View {
                 Rectangle().fill(.ultraThinMaterial)
                 Rectangle().fill(MiuixColors.barFill)
             }
+            // 只让顶栏背景延伸进状态栏区域；标题与按钮仍在安全区内。
+            .ignoresSafeArea(edges: .top)
         }
         .overlay(alignment: .bottom) {
             MiuixDivider()

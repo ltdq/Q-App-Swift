@@ -50,19 +50,21 @@ Q&A 的 iOS 17+ 复刻工程。行为契约见仓库根 `docs/porting-spec.md`�
 
 ### 文件导入 / 导出（`RootView`、`FileModels`）
 
-- 导入：`.fileImporter`（`.json`/`.plainText`/`.text`，单选）→ 预填名称 → `NameDialog`；确认后 `store.importBank(fileURL:name:)`（Store 内部处理安全作用域读取与后台线程）；取消不读文件。成功/失败 toast 由 Store 发出，UI 不重复提示。
+- 导入：`.fileImporter`（`.json`/`.plainText`/`.text`/`.data`，单选；覆盖未知扩展名的 JSON/二进制文件）→ 预填名称 → `NameDialog`；确认后 `store.importBank(fileURL:name:)`（Store 内部处理安全作用域读取与后台线程）；取消不读文件。成功/失败 toast 由 Store 发出，UI 不重复提示。
 - 导出：管理浮层 `导出题库/题单`（空项禁用）→ `store.exportBank(id:)` 取内容 → `.fileExporter`（JSON、`"\(name).json"`）；完成回调成功调用 `exportSucceeded()`（`题库已导出`），用户取消不提示，其他失败调用 `exportFailed()`（`导出失败，请检查文件写入权限。`）。导出不切 active、不改学习进度。
 - 导出文件名直接使用题库/题单名 + `.json`（参考实现同义；含 `/` 等非法路径字符的名称由系统保存面板处理，未额外清洗）。
 
 ### Edge-to-Edge 全屏延伸（本次按用户反馈补充）
 
-- 根视图是铺满整屏的 `GeometryReader`，只忽略**设备容器安全区**（`.ignoresSafeArea(.container, edges: .all)`，仍保留键盘避让）；通过 `proxy.safeAreaInsets` 取得状态栏 / home indicator / 横屏刘海的安全区，并手动下发给页面、顶栏、底栏、侧栏、弹层与 toast。
-- 页面表面色（`MiuixColors.surface`）、滚动区域、弹层遮罩与弹层玻璃背景都铺到屏幕四边：状态栏后面是页面/玻璃顶栏背景而不是白条，home indicator 后面是页面表面色。
-- 学习页（手机与平板）的滚动视图占满整屏；顶栏是覆盖在 `topInset + 56pt` 上的半透明玻璃栏（`.ultraThinMaterial` + `barFill` + 底部分割线），内容用 `topInset + 56pt + 8pt` 上边距避让，滚动时卡片从顶栏下穿过。底部留白 = `bottomInset + 100pt`（底栏高度 + 内边距 + 间距）。
-- 底栏 / 操作胶囊 / 平板浮动工具栏 / 侧栏都位于 `insets.bottom`（或 `insets.top`）之上，不压 home indicator / 状态栏；点击区域完整在安全区内。横屏刘海安全区通过 `leading/trailing` inset 参与左右留白与居中计算。
-- 手机两页、侧栏、浮动工具栏、弹层的定位都随 `GeometryReader` 尺寸与安全区在旋转时重新计算；弹层遮罩覆盖整屏，sheet 背景贴屏幕底边而内容底边留出 `bottomInset`；弹窗在整屏（键盘弹出时收缩后的区域）居中；弹出菜单翻转时限制在 `topInset/bottomInset` 内。
-- 键盘：根视图不忽略 `.keyboard`，键盘出现时几何尺寸收缩，底栏、sheet 与对话框自动上移；输入框不写死全屏绝对坐标。
-- 说明：以上是代码层面的适配，**未在真机/模拟器验证**。
+- 背景层铺到屏幕四边，状态栏与 home indicator 后面是页面表面色/顶栏玻璃，不出现白色条带：
+  - 根背景 `MiuixColors.surface.ignoresSafeArea()`；学习页与题库页背景 `MiuixTheme.surface.ignoresSafeArea()`；学习页顶栏材质背景 `.ignoresSafeArea(edges: .top)`（覆盖状态栏区域）；对话框与底部弹层的遮罩 `.ignoresSafeArea()`；底部弹层玻璃底色再叠一层 `sheetFill.ignoresSafeArea(edges: .bottom)`（覆盖 home indicator 区域）。
+  - 可交互内容不进入不可点区域：根 `GeometryReader` 不再整体忽略安全区，它的 `safeAreaInsets`（根布局跨越安全区时非零）被下发给顶栏、内容、底栏、侧栏、工具栏、toast、弹层与弹出菜单；若根布局已位于安全区内则这些值为 0，内容直接沿用 SwiftUI 原生安全区，不会重复留白。`.ignoresSafeArea` 只出现在背景/遮罩/顶栏材质与弹层底色上，不作用于按钮、列表行、输入框等可点内容。
+- 学习页（手机与平板）：滚动内容顶部留白 = `topInset + 56pt + 8pt`，底部留白 = `bottomInset + 100pt`；半透明玻璃顶栏（`.ultraThinMaterial` + `barFill` + 底部分割线）覆盖在 `topInset + 56pt` 高度上；滚动时卡片从顶栏下穿过。即使根布局在安全区内（`topInset = 0`），顶栏背景也会伸进状态栏区域，标题与书签/目录按钮仍在安全区内。
+- 手机底栏（导航胶囊 + 操作胶囊）浮在页面之上：底边距 = `bottomInset + 10pt`，位于 home indicator 上方；学习页/题库页滚动内容底部留白 = `bottomInset + 100pt`，最后一行不会被底栏遮住；底栏后方与 home indicator 区域继续显示页面表面色。
+- 平板：侧栏顶部 = `topInset + 8pt`、首边距 = `leadingInset + 12pt`、高 = 可用高减顶部与底部安全区再减 8/12 边距；右下浮动工具栏右边距 = `trailingInset + 12pt`、底边距 = `bottomInset + 12pt`；折叠后的 44 圆形按钮与标题同排且不压状态栏；横屏刘海安全区参与左右留白与正文（≤ 820pt）居中。
+- 弹层/浮层：`MiuixSheet` 背景贴屏幕底边（含 home indicator 区域），内容通过 `bottomInset` 留在其上方；`MiuixPopup` 的位置被限制在 `topInset/bottomInset` 安全范围内，靠近底部自动向上翻转；`MiuixDialog` 在可用区域居中并可按 `bottomInset` 上移，遮罩铺满整屏；toast 底边距在底栏/浮动工具栏之上。
+- 键盘：根视图不忽略 `.keyboard`；键盘出现时可用几何高度收缩/安全区变化，底栏、弹层与对话框随之上移，输入框不写死屏幕绝对坐标。
+- 以上为代码层面的适配，**未在真机/模拟器验证**（根 `GeometryReader.safeAreaInsets` 的取值、旋转与键盘下的实际 inset 需 Xcode 运行确认；若根布局位于安全区内，代码按 insets 为 0 处理）。
 
 ### 深色模式与图标
 
@@ -288,7 +290,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 - 列表使用 SwiftUI `ScrollView + LazyVStack`；分页哨兵在 iOS 上通过 `onAppear` 触发加载下一页，属于常规但未实机验证的懒加载行为；极少数情况下需要轻微滚动才触发下一页。
 - 书签菜单/管理浮层的定位基于 `MiuixFrameReporter` 回报的全局坐标 + `MiuixPopup` 翻转计算；长按菜单的横向锚点为行宽约 20% 处的近似（参考为按压点精确 x）。
 - 长按题库行使用 `.onTapGesture` + `.onLongPressGesture`；Root 在选择回调里对“管理菜单已打开”做了防抖保护，避免长按后误触选择（该交互未在真机验证）。
-- 根视图用 `.ignoresSafeArea(.container, edges: .all)` + `GeometryReader.safeAreaInsets` 手动处理安全区；这是常见 Edge-to-Edge 写法，但**未实机验证**；若某系统版本 `safeAreaInsets` 在忽略容器安全区后返回 0，需要改用其他安全区读取方式。
+- Edge-to-Edge 未在真机/模拟器验证：根 `GeometryReader.safeAreaInsets` 在 iOS 17/18 上的实际取值、键盘弹出时 `size`/`safeAreaInsets` 的变化、横屏刘海、iPad 分屏与旋转下的布局均需 Xcode 运行确认；顶栏材质背景通过 `.ignoresSafeArea(edges: .top)` 延伸进状态栏。若实机上根布局跨越安全区且 `safeAreaInsets` 非零，按 insets 手动留白；若根布局已在安全区内（insets 为 0），内容沿用原生安全区、背景单独延伸，不应重复 inset。
 - 名称可任意（允许重名/含 `/`）；导出默认文件名直接用名称 + `.json`，极端字符由系统保存面板处理。
 - 数据库只有初始 schema（`CREATE TABLE IF NOT EXISTS`），无版本迁移表；`library.db` 位于 Application Support，测试使用 `:memory:` 或临时路径。
 - 示例题库不随应用分发；测试内联构造数据，另有两个可选核心测试读取 `../Kotlin/content/计算机组成原理.json`（缺失/不可读时跳过）。

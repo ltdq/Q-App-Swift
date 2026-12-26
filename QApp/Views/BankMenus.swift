@@ -59,6 +59,7 @@ struct NameDialog: View {
     let confirmTitle: String
     let requiresNonBlank: Bool
     let confirmRole: MiuixButtonRole
+    let bottomInset: CGFloat
     let onCancel: () -> Void
     let onConfirm: (String) -> Void
     @State private var name: String
@@ -71,6 +72,7 @@ struct NameDialog: View {
         requiresNonBlank: Bool = true,
         confirmRole: MiuixButtonRole = .primary,
         initialName: String = "",
+        bottomInset: CGFloat = 0,
         onCancel: @escaping () -> Void,
         onConfirm: @escaping (String) -> Void
     ) {
@@ -80,6 +82,7 @@ struct NameDialog: View {
         self.confirmTitle = confirmTitle
         self.requiresNonBlank = requiresNonBlank
         self.confirmRole = confirmRole
+        self.bottomInset = bottomInset
         self.onCancel = onCancel
         self.onConfirm = onConfirm
         _name = State(initialValue: initialName)
@@ -90,7 +93,7 @@ struct NameDialog: View {
     }
 
     var body: some View {
-        MiuixDialog(title: title, onDismiss: onCancel) {
+        MiuixDialog(title: title, bottomInset: bottomInset, onDismiss: onCancel) {
             MiuixTextField(label: fieldLabel, text: $name, identifier: fieldIdentifier, onSubmit: { confirm() })
             MiuixDialogButtons {
                 MiuixPillButton(title: "取消", role: .secondary, expands: true, action: onCancel)
@@ -109,6 +112,7 @@ struct NameDialog: View {
 @MainActor
 struct RemoveConfirmDialog: View {
     let bank: Bank
+    let bottomInset: CGFloat
     let onCancel: () -> Void
     let onConfirm: () -> Void
 
@@ -116,6 +120,7 @@ struct RemoveConfirmDialog: View {
         MiuixDialog(
             title: "移除「\(bank.name)」？",
             summary: "将移除此\(bank.kindLabel)和它的学习记录。其他题库或题单中的相同题目会保留。",
+            bottomInset: bottomInset,
             onDismiss: onCancel
         ) {
             MiuixDialogButtons {

@@ -4,17 +4,21 @@ import SwiftUI
 struct MiuixDialog<Content: View>: View {
     let title: String
     var summary: String?
+    /// 底部安全区/键盘占位；面板在可用区域内居中，不压住 home indicator 或键盘。
+    var bottomInset: CGFloat = 0
     let onDismiss: () -> Void
     private let content: Content
 
     init(
         title: String,
         summary: String? = nil,
+        bottomInset: CGFloat = 0,
         onDismiss: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
         self.summary = summary
+        self.bottomInset = bottomInset
         self.onDismiss = onDismiss
         self.content = content()
     }
@@ -22,6 +26,7 @@ struct MiuixDialog<Content: View>: View {
     var body: some View {
         ZStack {
             MiuixColors.scrim
+                .ignoresSafeArea()
                 .contentShape(Rectangle())
                 .onTapGesture { onDismiss() }
             VStack(alignment: .leading, spacing: 0) {
@@ -45,6 +50,7 @@ struct MiuixDialog<Content: View>: View {
                 )
             }
             .padding(.horizontal, MiuixSpacing.dialogHorizontal)
+            .padding(.bottom, bottomInset)
             .transition(.opacity.combined(with: .scale(scale: 0.94)))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -98,6 +104,7 @@ struct MiuixSheet<Content: View>: View {
             )
             ZStack(alignment: .bottom) {
                 MiuixColors.scrim
+                    .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture { onClose() }
                 VStack(spacing: 0) {
@@ -133,6 +140,10 @@ struct MiuixSheet<Content: View>: View {
                         material: .regular,
                         elevation: MiuixGlass.sheet
                     )
+                }
+                .background {
+                    // 弹层背景延伸到 home indicator 区域（仅背景，不遮挡可点内容）。
+                    MiuixColors.sheetFill.ignoresSafeArea(edges: .bottom)
                 }
                 .frame(maxWidth: .infinity, alignment: .bottom)
                 .transition(.move(edge: .bottom).combined(with: .opacity))

@@ -34,7 +34,7 @@ struct SidebarLibraryContent: View {
                         toggleLabel: workspace.banksExpanded ? "收起题库" : "展开题库",
                         addLabel: "导入 JSON",
                         onToggle: {
-                            withAnimation(MiuixTheme.spring(MiuixSprings.sectionChevron)) {
+                            withAnimation(.easeInOut(duration: MiuixDurations.sectionChevron / 1000)) {
                                 workspace.banksExpanded.toggle()
                             }
                         },
@@ -74,7 +74,7 @@ struct SidebarLibraryContent: View {
                         toggleLabel: workspace.favoritesExpanded ? "收起收藏" : "展开收藏",
                         addLabel: "创建题单",
                         onToggle: {
-                            withAnimation(MiuixTheme.spring(MiuixSprings.sectionChevron)) {
+                            withAnimation(.easeInOut(duration: MiuixDurations.sectionChevron / 1000)) {
                                 workspace.favoritesExpanded.toggle()
                             }
                         },
@@ -129,7 +129,7 @@ private struct SidebarSectionHeader: View {
                         color: MiuixTheme.muted
                     )
                     .rotationEffect(.degrees(expanded ? 90 : 0))
-                    .animation(MiuixTheme.spring(MiuixSprings.sectionChevron), value: expanded)
+                    .animation(.easeInOut(duration: MiuixDurations.sectionChevron / 1000), value: expanded)
                 }
                 .padding(.leading, 14)
                 .frame(maxWidth: .infinity, minHeight: MiuixSpacing.sectionTitleHeight, alignment: .leading)

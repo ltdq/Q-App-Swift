@@ -95,7 +95,9 @@ struct LibraryPage: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(MiuixTheme.surface)
+        .background {
+            MiuixTheme.surface.ignoresSafeArea()
+        }
         .task(id: SearchTrigger(query: workspace.query, banks: banks)) {
             await workspace.reloadSearch(store: store)
         }
