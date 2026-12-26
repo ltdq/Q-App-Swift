@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager / Swift 构建产物
+.build/
+.swiftpm/
+QAppCore/.build/
+QAppCore/.swiftpm/
+
+# Xcode 构建产物与用户状态
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcresult
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+QApp.xcodeproj/project.xcworkspace/xcuserdata/
+QApp.xcodeproj/xcuserdata/
+
+# 本地运行产生的用户数据（library.db 等）
+library.db
+library.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal

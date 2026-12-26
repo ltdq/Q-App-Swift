@@ -1,0 +1,667 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DBB5864C8C970123CCE8208 /* BankMenus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50ED2710908A1C987F51FE91 /* BankMenus.swift */; };
+		10367898B9CF04CAAE2A8DDA /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDD8DA8A2D59E7D077A5AE8C /* TestSupport.swift */; };
+		34595D91B9E1B86CE0EFB07B /* MiuixOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4A4EB9426AC18C24EF0710F /* MiuixOverlays.swift */; };
+		35C92012E7CEDB8DFBAA503D /* CreateListSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFBD4AD3CFD373886487A89 /* CreateListSheet.swift */; };
+		4244EE9F14CE2B53E02A8FA7 /* MiuixNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E250270D1FD524A16CC8B757 /* MiuixNavigation.swift */; };
+		4417AE07E86F45C505A57C15 /* QAppApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728E4378851A56C70091366E /* QAppApp.swift */; };
+		44D0C1B17F9204F1BD773769 /* QAppCore in Frameworks */ = {isa = PBXBuildFile; productRef = E2759AAF8A9F5EFE09878C55 /* QAppCore */; };
+		47CB70E21C32325F26B62B0E /* FileModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A0E7BEA0CFF3E516040A490 /* FileModels.swift */; };
+		4B6D925A6FB11BB3E85F1E8C /* TextUtilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E680DA232D5EBDC11E43684 /* TextUtilities.swift */; };
+		544CEB3F8B65BF4D25145A25 /* PhoneBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36856C7739C47139AED8CD22 /* PhoneBar.swift */; };
+		59EA8FCEFFE48E3DD5D12B95 /* StudyPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0F35127B4689130A7E7CC21 /* StudyPage.swift */; };
+		5B4D004E5D0C4374CF143A2C /* UUIDv7Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3D1CC7746ABA8E76040B6C7 /* UUIDv7Tests.swift */; };
+		625CC42FE02A64EB734E8A10 /* MiuixGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2586370FAF6387851DF57634 /* MiuixGlass.swift */; };
+		6306A8B3AC92854F0C02A14B /* MiuixButtons.swift in Sources */ = {isa = PBXBuildFile; fileRef = E909BE91B123E989846E9325 /* MiuixButtons.swift */; };
+		67A35DB3C9E18ABD699E9462 /* WorkspaceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE820708D07AC1DD568D223B /* WorkspaceState.swift */; };
+		7700123D6A7DEEBF34153B5C /* BookmarkMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29672C6C863A9D98DD03F27 /* BookmarkMenu.swift */; };
+		7AD62CC9348B2C29B637EF38 /* RichText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CAF797A0A6F6A9C8F5A1DFB /* RichText.swift */; };
+		84C680F032461810DB388683 /* LessonActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510B4B2AA2453A41DA0B623C /* LessonActions.swift */; };
+		8C91AE97DB001BA9441EA738 /* DirectoryOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83B32EC1848F9CAC4B1E8890 /* DirectoryOverlay.swift */; };
+		9A3AEE9A6C04F51E8702E428 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D535861A9C75C3FEA38D2125 /* Assets.xcassets */; };
+		9AD9A357840FE2E802CC8CDD /* LibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73229DE81B6AA22721BA281E /* LibraryTests.swift */; };
+		9FC2FC5CA427EB2549A0295D /* MiuixCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67E01F126D46D41A8015D56B /* MiuixCard.swift */; };
+		A22BB924BF1535CF6458D6B4 /* MiuixTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67C08DEB8DE0C74B85AEBF6F /* MiuixTokens.swift */; };
+		B42754B696BE00BBD41A49C0 /* LibraryPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = B70DFE30C4303F012D497198 /* LibraryPage.swift */; };
+		BC59F40842A7A2180E84C0C1 /* LibrarySidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA4F0940A9DE1E931CF593A /* LibrarySidebar.swift */; };
+		BD417EBD9157BFB9BEF222FC /* StudyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 972205AA4B220F2B374D3E5A /* StudyStoreTests.swift */; };
+		C81EE68437068ED34FE39CA6 /* LibraryRows.swift in Sources */ = {isa = PBXBuildFile; fileRef = E75EBDDC07757C19479F4338 /* LibraryRows.swift */; };
+		D49F5FDF24558E85DAB615DF /* QAppCore in Frameworks */ = {isa = PBXBuildFile; productRef = F4AF4BF1EA0CCE3AB79B8FF8 /* QAppCore */; };
+		DCCA53429579783BC2EEC6B4 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C00F51E98EB8FCF5293DCEA2 /* RootView.swift */; };
+		E33CBD478779943CAB958AC1 /* SearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E124B134187084798C4B1EA /* SearchTests.swift */; };
+		F1C3D1C94620153E452F8BAC /* QuestionFileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D34A6D5A198ABDFA297014E5 /* QuestionFileTests.swift */; };
+		F38A98C78874A862FD4CECF8 /* AppSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBA9582530C40A6CB4868CBE /* AppSmokeTests.swift */; };
+		F92BB759B964AB06AC40DB6F /* MiuixTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EBBF13B7E51684339D4794C /* MiuixTheme.swift */; };
+		FF9F1B6453A168B76828DAAE /* MiuixControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250F7BE9953B862514C6716C /* MiuixControls.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		95C7B7E6E488799851F764D8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7D4910C1204A7625CB49F0F6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7DF5CA887CBD62DCA7D5F50E;
+			remoteInfo = QApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0E124B134187084798C4B1EA /* SearchTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchTests.swift; sourceTree = "<group>"; };
+		0EBBF13B7E51684339D4794C /* MiuixTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixTheme.swift; sourceTree = "<group>"; };
+		250F7BE9953B862514C6716C /* MiuixControls.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixControls.swift; sourceTree = "<group>"; };
+		2586370FAF6387851DF57634 /* MiuixGlass.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixGlass.swift; sourceTree = "<group>"; };
+		36856C7739C47139AED8CD22 /* PhoneBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhoneBar.swift; sourceTree = "<group>"; };
+		3A0E7BEA0CFF3E516040A490 /* FileModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileModels.swift; sourceTree = "<group>"; };
+		3CA4F0940A9DE1E931CF593A /* LibrarySidebar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibrarySidebar.swift; sourceTree = "<group>"; };
+		4BFBD4AD3CFD373886487A89 /* CreateListSheet.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CreateListSheet.swift; sourceTree = "<group>"; };
+		50ED2710908A1C987F51FE91 /* BankMenus.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BankMenus.swift; sourceTree = "<group>"; };
+		510B4B2AA2453A41DA0B623C /* LessonActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LessonActions.swift; sourceTree = "<group>"; };
+		67C08DEB8DE0C74B85AEBF6F /* MiuixTokens.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixTokens.swift; sourceTree = "<group>"; };
+		67E01F126D46D41A8015D56B /* MiuixCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixCard.swift; sourceTree = "<group>"; };
+		6CAF797A0A6F6A9C8F5A1DFB /* RichText.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RichText.swift; sourceTree = "<group>"; };
+		728E4378851A56C70091366E /* QAppApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QAppApp.swift; sourceTree = "<group>"; };
+		73229DE81B6AA22721BA281E /* LibraryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryTests.swift; sourceTree = "<group>"; };
+		83B32EC1848F9CAC4B1E8890 /* DirectoryOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DirectoryOverlay.swift; sourceTree = "<group>"; };
+		972205AA4B220F2B374D3E5A /* StudyStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudyStoreTests.swift; sourceTree = "<group>"; };
+		9E680DA232D5EBDC11E43684 /* TextUtilities.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TextUtilities.swift; sourceTree = "<group>"; };
+		B3D1CC7746ABA8E76040B6C7 /* UUIDv7Tests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UUIDv7Tests.swift; sourceTree = "<group>"; };
+		B4A4EB9426AC18C24EF0710F /* MiuixOverlays.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixOverlays.swift; sourceTree = "<group>"; };
+		B70DFE30C4303F012D497198 /* LibraryPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryPage.swift; sourceTree = "<group>"; };
+		C00F51E98EB8FCF5293DCEA2 /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D0F35127B4689130A7E7CC21 /* StudyPage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudyPage.swift; sourceTree = "<group>"; };
+		D34A6D5A198ABDFA297014E5 /* QuestionFileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = QuestionFileTests.swift; sourceTree = "<group>"; };
+		D535861A9C75C3FEA38D2125 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D9FF7B8352991CB89582837D /* QApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA80F4BF43DC9088FB7ACA9F /* QAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DBA9582530C40A6CB4868CBE /* AppSmokeTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppSmokeTests.swift; sourceTree = "<group>"; };
+		DE820708D07AC1DD568D223B /* WorkspaceState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WorkspaceState.swift; sourceTree = "<group>"; };
+		E250270D1FD524A16CC8B757 /* MiuixNavigation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixNavigation.swift; sourceTree = "<group>"; };
+		E29672C6C863A9D98DD03F27 /* BookmarkMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookmarkMenu.swift; sourceTree = "<group>"; };
+		E75EBDDC07757C19479F4338 /* LibraryRows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LibraryRows.swift; sourceTree = "<group>"; };
+		E909BE91B123E989846E9325 /* MiuixButtons.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MiuixButtons.swift; sourceTree = "<group>"; };
+		FDD8DA8A2D59E7D077A5AE8C /* TestSupport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestSupport.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		406D436707B134292E6E3F91 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D49F5FDF24558E85DAB615DF /* QAppCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2CA3CDBBEC4C28DE8B65A62 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44D0C1B17F9204F1BD773769 /* QAppCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		064310CDF1FCB3C3C525C21D /* State */ = {
+			isa = PBXGroup;
+			children = (
+				3A0E7BEA0CFF3E516040A490 /* FileModels.swift */,
+				DE820708D07AC1DD568D223B /* WorkspaceState.swift */,
+			);
+			name = State;
+			path = State;
+			sourceTree = "<group>";
+		};
+		2A766745FB6BB314E956D888 = {
+			isa = PBXGroup;
+			children = (
+				CCADF2C75E7826E5694B92DA /* Products */,
+				7F4A0DB71325CD73E776AF68 /* QApp */,
+				FF8F7708142E9D63860B6E74 /* QAppCoreTests */,
+				F1521A2DF5BA5B28818A69A1 /* QAppTests */,
+			);
+			sourceTree = "<group>";
+		};
+		6ABEEAE56738A7A84139B2CC /* Util */ = {
+			isa = PBXGroup;
+			children = (
+				9E680DA232D5EBDC11E43684 /* TextUtilities.swift */,
+			);
+			name = Util;
+			path = Util;
+			sourceTree = "<group>";
+		};
+		7F4A0DB71325CD73E776AF68 /* QApp */ = {
+			isa = PBXGroup;
+			children = (
+				B2F4CBB1AAC0F3C36E2BD503 /* App */,
+				F368BA3EB2D4D271E65701D0 /* Miuix */,
+				064310CDF1FCB3C3C525C21D /* State */,
+				6ABEEAE56738A7A84139B2CC /* Util */,
+				F60DC57FAF9F4A3E548FF8B0 /* Views */,
+				B58069E9E16412D0D7305CEF /* Resources */,
+			);
+			name = QApp;
+			path = QApp;
+			sourceTree = "<group>";
+		};
+		B2F4CBB1AAC0F3C36E2BD503 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				728E4378851A56C70091366E /* QAppApp.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		B58069E9E16412D0D7305CEF /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D535861A9C75C3FEA38D2125 /* Assets.xcassets */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		CCADF2C75E7826E5694B92DA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9FF7B8352991CB89582837D /* QApp.app */,
+				DA80F4BF43DC9088FB7ACA9F /* QAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F1521A2DF5BA5B28818A69A1 /* QAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				DBA9582530C40A6CB4868CBE /* AppSmokeTests.swift */,
+			);
+			name = QAppTests;
+			path = QAppTests;
+			sourceTree = "<group>";
+		};
+		F368BA3EB2D4D271E65701D0 /* Miuix */ = {
+			isa = PBXGroup;
+			children = (
+				E909BE91B123E989846E9325 /* MiuixButtons.swift */,
+				67E01F126D46D41A8015D56B /* MiuixCard.swift */,
+				250F7BE9953B862514C6716C /* MiuixControls.swift */,
+				2586370FAF6387851DF57634 /* MiuixGlass.swift */,
+				E250270D1FD524A16CC8B757 /* MiuixNavigation.swift */,
+				B4A4EB9426AC18C24EF0710F /* MiuixOverlays.swift */,
+				0EBBF13B7E51684339D4794C /* MiuixTheme.swift */,
+				67C08DEB8DE0C74B85AEBF6F /* MiuixTokens.swift */,
+			);
+			name = Miuix;
+			path = Miuix;
+			sourceTree = "<group>";
+		};
+		F60DC57FAF9F4A3E548FF8B0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				50ED2710908A1C987F51FE91 /* BankMenus.swift */,
+				E29672C6C863A9D98DD03F27 /* BookmarkMenu.swift */,
+				4BFBD4AD3CFD373886487A89 /* CreateListSheet.swift */,
+				83B32EC1848F9CAC4B1E8890 /* DirectoryOverlay.swift */,
+				510B4B2AA2453A41DA0B623C /* LessonActions.swift */,
+				B70DFE30C4303F012D497198 /* LibraryPage.swift */,
+				E75EBDDC07757C19479F4338 /* LibraryRows.swift */,
+				3CA4F0940A9DE1E931CF593A /* LibrarySidebar.swift */,
+				36856C7739C47139AED8CD22 /* PhoneBar.swift */,
+				6CAF797A0A6F6A9C8F5A1DFB /* RichText.swift */,
+				C00F51E98EB8FCF5293DCEA2 /* RootView.swift */,
+				D0F35127B4689130A7E7CC21 /* StudyPage.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FF8F7708142E9D63860B6E74 /* QAppCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				73229DE81B6AA22721BA281E /* LibraryTests.swift */,
+				D34A6D5A198ABDFA297014E5 /* QuestionFileTests.swift */,
+				0E124B134187084798C4B1EA /* SearchTests.swift */,
+				972205AA4B220F2B374D3E5A /* StudyStoreTests.swift */,
+				FDD8DA8A2D59E7D077A5AE8C /* TestSupport.swift */,
+				B3D1CC7746ABA8E76040B6C7 /* UUIDv7Tests.swift */,
+			);
+			name = QAppCoreTests;
+			path = QAppCore/Tests/QAppCoreTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7DF5CA887CBD62DCA7D5F50E /* QApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB3F0EDEEDC2240ED2B750FD /* Build configuration list for PBXNativeTarget "QApp" */;
+			buildPhases = (
+				71EBADFA78B1376C78F4E113 /* Sources */,
+				406D436707B134292E6E3F91 /* Frameworks */,
+				37F600B2EED4310911DF9E97 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QApp;
+			packageProductDependencies = (
+				F4AF4BF1EA0CCE3AB79B8FF8 /* QAppCore */,
+			);
+			productName = QApp;
+			productReference = D9FF7B8352991CB89582837D /* QApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FC587EB004E4A22392F80A8E /* QAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A68E1508ADD29FE979A18261 /* Build configuration list for PBXNativeTarget "QAppTests" */;
+			buildPhases = (
+				67234F006940D816916B6A93 /* Sources */,
+				E2CA3CDBBEC4C28DE8B65A62 /* Frameworks */,
+				88232EDE693CE6369ECADFC9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B32A489A622A930E02134FE8 /* PBXTargetDependency */,
+			);
+			name = QAppTests;
+			packageProductDependencies = (
+				E2759AAF8A9F5EFE09878C55 /* QAppCore */,
+			);
+			productName = QAppTests;
+			productReference = DA80F4BF43DC9088FB7ACA9F /* QAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7D4910C1204A7625CB49F0F6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 8530A57115301BE93B4209FA /* Build configuration list for PBXProject "QApp" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2A766745FB6BB314E956D888;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				0E0BEC97537F503C6245B5C9 /* XCLocalSwiftPackageReference "QAppCore" */,
+			);
+			preferredProjectObjectVersion = 60;
+			productRefGroup = CCADF2C75E7826E5694B92DA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7DF5CA887CBD62DCA7D5F50E /* QApp */,
+				FC587EB004E4A22392F80A8E /* QAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		37F600B2EED4310911DF9E97 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A3AEE9A6C04F51E8702E428 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88232EDE693CE6369ECADFC9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		67234F006940D816916B6A93 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9AD9A357840FE2E802CC8CDD /* LibraryTests.swift in Sources */,
+				F1C3D1C94620153E452F8BAC /* QuestionFileTests.swift in Sources */,
+				E33CBD478779943CAB958AC1 /* SearchTests.swift in Sources */,
+				BD417EBD9157BFB9BEF222FC /* StudyStoreTests.swift in Sources */,
+				10367898B9CF04CAAE2A8DDA /* TestSupport.swift in Sources */,
+				5B4D004E5D0C4374CF143A2C /* UUIDv7Tests.swift in Sources */,
+				F38A98C78874A862FD4CECF8 /* AppSmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		71EBADFA78B1376C78F4E113 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4417AE07E86F45C505A57C15 /* QAppApp.swift in Sources */,
+				6306A8B3AC92854F0C02A14B /* MiuixButtons.swift in Sources */,
+				9FC2FC5CA427EB2549A0295D /* MiuixCard.swift in Sources */,
+				FF9F1B6453A168B76828DAAE /* MiuixControls.swift in Sources */,
+				625CC42FE02A64EB734E8A10 /* MiuixGlass.swift in Sources */,
+				4244EE9F14CE2B53E02A8FA7 /* MiuixNavigation.swift in Sources */,
+				34595D91B9E1B86CE0EFB07B /* MiuixOverlays.swift in Sources */,
+				F92BB759B964AB06AC40DB6F /* MiuixTheme.swift in Sources */,
+				A22BB924BF1535CF6458D6B4 /* MiuixTokens.swift in Sources */,
+				47CB70E21C32325F26B62B0E /* FileModels.swift in Sources */,
+				67A35DB3C9E18ABD699E9462 /* WorkspaceState.swift in Sources */,
+				4B6D925A6FB11BB3E85F1E8C /* TextUtilities.swift in Sources */,
+				0DBB5864C8C970123CCE8208 /* BankMenus.swift in Sources */,
+				7700123D6A7DEEBF34153B5C /* BookmarkMenu.swift in Sources */,
+				35C92012E7CEDB8DFBAA503D /* CreateListSheet.swift in Sources */,
+				8C91AE97DB001BA9441EA738 /* DirectoryOverlay.swift in Sources */,
+				84C680F032461810DB388683 /* LessonActions.swift in Sources */,
+				B42754B696BE00BBD41A49C0 /* LibraryPage.swift in Sources */,
+				C81EE68437068ED34FE39CA6 /* LibraryRows.swift in Sources */,
+				BC59F40842A7A2180E84C0C1 /* LibrarySidebar.swift in Sources */,
+				544CEB3F8B65BF4D25145A25 /* PhoneBar.swift in Sources */,
+				7AD62CC9348B2C29B637EF38 /* RichText.swift in Sources */,
+				DCCA53429579783BC2EEC6B4 /* RootView.swift in Sources */,
+				59EA8FCEFFE48E3DD5D12B95 /* StudyPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B32A489A622A930E02134FE8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = QApp;
+			target = 7DF5CA887CBD62DCA7D5F50E /* QApp */;
+			targetProxy = 95C7B7E6E488799851F764D8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1924B199241A8A3C4575A297 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		273F137CC7C360FA2E94FDD2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		567711EC72379F8EC1D7425A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cy.qna.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/QApp";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		862C18FAA527ACA98507C39D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Q&A";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cy.qna;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D3333697736C9F512848D553 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Q&A";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cy.qna;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DA0BF13B85DCA3FD0CC94CD2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.cy.qna.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/QApp.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/QApp";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8530A57115301BE93B4209FA /* Build configuration list for PBXProject "QApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1924B199241A8A3C4575A297 /* Debug */,
+				273F137CC7C360FA2E94FDD2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A68E1508ADD29FE979A18261 /* Build configuration list for PBXNativeTarget "QAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				567711EC72379F8EC1D7425A /* Release */,
+				DA0BF13B85DCA3FD0CC94CD2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB3F0EDEEDC2240ED2B750FD /* Build configuration list for PBXNativeTarget "QApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D3333697736C9F512848D553 /* Release */,
+				862C18FAA527ACA98507C39D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		0E0BEC97537F503C6245B5C9 /* XCLocalSwiftPackageReference "QAppCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = QAppCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		E2759AAF8A9F5EFE09878C55 /* QAppCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0E0BEC97537F503C6245B5C9 /* XCLocalSwiftPackageReference "QAppCore" */;
+			productName = QAppCore;
+		};
+		F4AF4BF1EA0CCE3AB79B8FF8 /* QAppCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0E0BEC97537F503C6245B5C9 /* XCLocalSwiftPackageReference "QAppCore" */;
+			productName = QAppCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7D4910C1204A7625CB49F0F6 /* Project object */;
+}

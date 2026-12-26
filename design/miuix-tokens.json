@@ -1,0 +1,463 @@
+{
+  "meta": {
+    "name": "Miuix Native Design Tokens",
+    "version": "1.0.0",
+    "description": "Single source of truth for the ArkUI and SwiftUI native adaptations of Miuix used by Q&A. Colors, type, shape, size and motion values are extracted from compose-miuix-ui/miuix; glass fill and app-layout tokens are the Q&A native adaptation.",
+    "upstream": {
+      "repository": "https://github.com/compose-miuix-ui/miuix",
+      "commit": "07186eb17090a5a4f8e49c4819cf0a4fd5039466",
+      "commitDate": "2026-12-25T14:24:13+08:00",
+      "license": "Apache-2.0",
+      "sources": {
+        "colors": "miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/theme/Colors.kt",
+        "typography": "miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/theme/TextStyles.kt",
+        "glassCard": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassCard.kt",
+        "glassNavigationBar": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationBar.kt",
+        "glassTopAppBar": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassTopAppBar.kt",
+        "glassNavigationRail": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassNavigationRail.kt",
+        "glassFloatingToolbar": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassFloatingToolbar.kt",
+        "glassTextField": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassTextField.kt",
+        "glassTabRow": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassTabRow.kt",
+        "glassDialog": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassDialogSurface.kt",
+        "glassPopup": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassPopup.kt",
+        "glassBottomSheet": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassBottomSheetSurface.kt",
+        "glassDialogButton": "miuix-glass/src/commonMain/kotlin/top/yukonga/miuix/kmp/glass/GlassDialogButton.kt",
+        "baseComponents": "miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/basic/{Card,Button,TextField}.kt",
+        "dialog": "miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/layout/DialogContentLayout.kt",
+        "bottomSheet": "miuix-ui/src/commonMain/kotlin/top/yukonga/miuix/kmp/layout/BottomSheetContentLayout.kt",
+        "glassShadow": "miuix-material/src/commonMain/kotlin/top/yukonga/miuix/kmp/material/GlassShadow.kt",
+        "edgeStroke": "miuix-material/src/commonMain/kotlin/top/yukonga/miuix/kmp/material/EdgeStroke.kt"
+      }
+    },
+    "usage": "Edit only this file and run the platform generator (ArkTS/scripts/generate-miuix-tokens.mjs or Swift/scripts/generate_miuix_tokens.py). The generated token files and ArkUI color resources must not be hand-edited. Run the check scripts after generation.",
+    "conventions": {
+      "color": "ARGB hex string (#AARRGGBB), straight alpha",
+      "typographySize": "logical pixels (vp on HarmonyOS, pt on iOS); sp in upstream Compose",
+      "lineHeight": "0 means unspecified/default line height",
+      "motion": "duration in ms; springs carry response and damping fraction",
+      "angles": "degrees"
+    }
+  },
+  "colors": {
+    "light": {
+      "primary": "#FF3482FF",
+      "onPrimary": "#FFFFFFFF",
+      "primaryVariant": "#FF3482FF",
+      "onPrimaryVariant": "#FFAECDFF",
+      "error": "#FFE94634",
+      "onError": "#FFFFFFFF",
+      "errorContainer": "#FFFDF6F4",
+      "onErrorContainer": "#FF410002",
+      "disabledPrimary": "#FFC2D9FF",
+      "disabledOnPrimary": "#FFF3F8FF",
+      "disabledPrimaryButton": "#FFC2D9FF",
+      "disabledOnPrimaryButton": "#FFFFFFFF",
+      "disabledPrimarySlider": "#FFB8CFF5",
+      "primaryContainer": "#FF5D9BFF",
+      "onPrimaryContainer": "#FFFFFFFF",
+      "secondary": "#FFE6E6E6",
+      "onSecondary": "#FFFFFFFF",
+      "secondaryVariant": "#FFF0F0F0",
+      "onSecondaryVariant": "#FF303030",
+      "disabledSecondary": "#FFF0F0F0",
+      "disabledOnSecondary": "#FFFCFCFC",
+      "disabledSecondaryVariant": "#FFF2F2F2",
+      "disabledOnSecondaryVariant": "#FFB2B2B2",
+      "secondaryContainer": "#FFF0F0F0",
+      "onSecondaryContainer": "#FFA9A9A9",
+      "secondaryContainerVariant": "#FFF0F0F0",
+      "onSecondaryContainerVariant": "#FFA8A8A8",
+      "tertiaryContainer": "#FFEAF2FF",
+      "onTertiaryContainer": "#FF3482FF",
+      "tertiaryContainerVariant": "#FFEAF2FF",
+      "background": "#FFFFFFFF",
+      "onBackground": "#FF000000",
+      "onBackgroundVariant": "#FF8C93B0",
+      "surface": "#FFF7F7F7",
+      "onSurface": "#FF000000",
+      "surfaceVariant": "#FFFFFFFF",
+      "onSurfaceSecondary": "#CC000000",
+      "onSurfaceVariantSummary": "#99000000",
+      "onSurfaceVariantActions": "#66000000",
+      "disabledOnSurface": "#FFB2B2B2",
+      "surfaceContainer": "#FFFFFFFF",
+      "onSurfaceContainer": "#FF000000",
+      "onSurfaceContainerVariant": "#FF959595",
+      "surfaceContainerHigh": "#FFF0F0F0",
+      "onSurfaceContainerHigh": "#FFA2A2A2",
+      "surfaceContainerHighest": "#FFE8E8E8",
+      "onSurfaceContainerHighest": "#FF000000",
+      "outline": "#FFD9D9D9",
+      "dividerLine": "#FFE0E0E0",
+      "windowDimming": "#4C000000",
+      "sliderKeyPoint": "#4DA3B3CD",
+      "sliderKeyPointForeground": "#FF6EB5FF",
+      "sliderBackground": "#0F000000"
+    },
+    "dark": {
+      "primary": "#FF277AF7",
+      "onPrimary": "#FFFFFFFF",
+      "primaryVariant": "#FF0073DD",
+      "onPrimaryVariant": "#FF99C7F1",
+      "error": "#FFF12522",
+      "onError": "#FFFFFFFF",
+      "errorContainer": "#FF2E0603",
+      "onErrorContainer": "#FFFFDAD6",
+      "disabledPrimary": "#FF253E64",
+      "disabledOnPrimary": "#FF677993",
+      "disabledPrimaryButton": "#FF253E64",
+      "disabledOnPrimaryButton": "#FF677893",
+      "disabledPrimarySlider": "#FF44587C",
+      "primaryContainer": "#FF338FE4",
+      "onPrimaryContainer": "#FFFFFFFF",
+      "secondary": "#FF505050",
+      "onSecondary": "#FFFFFFFF",
+      "secondaryVariant": "#FF434343",
+      "onSecondaryVariant": "#FFD9D9D9",
+      "disabledSecondary": "#FF3F3F3F",
+      "disabledOnSecondary": "#FF797979",
+      "disabledSecondaryVariant": "#FF404040",
+      "disabledOnSecondaryVariant": "#FF707170",
+      "secondaryContainer": "#FF434343",
+      "onSecondaryContainer": "#FF7C7C7C",
+      "secondaryContainerVariant": "#FF4F4F4F",
+      "onSecondaryContainerVariant": "#FF959595",
+      "tertiaryContainer": "#FF2B3B54",
+      "onTertiaryContainer": "#FF4788ff",
+      "tertiaryContainerVariant": "#FF505050",
+      "background": "#FF242424",
+      "onBackground": "#E6FFFFFF",
+      "onBackgroundVariant": "#FF787E96",
+      "surface": "#FF000000",
+      "onSurface": "#FFF2F2F2",
+      "surfaceVariant": "#FF242424",
+      "onSurfaceSecondary": "#CCFFFFFF",
+      "onSurfaceVariantSummary": "#80FFFFFF",
+      "onSurfaceVariantActions": "#66FFFFFF",
+      "disabledOnSurface": "#FF666666",
+      "surfaceContainer": "#FF242424",
+      "onSurfaceContainer": "#E6FFFFFF",
+      "onSurfaceContainerVariant": "#FF737373",
+      "surfaceContainerHigh": "#FF292929",
+      "onSurfaceContainerHigh": "#FF666666",
+      "surfaceContainerHighest": "#FF2D2D2D",
+      "onSurfaceContainerHighest": "#FFE9E9E9",
+      "outline": "#FF404040",
+      "dividerLine": "#FF393939",
+      "windowDimming": "#99000000",
+      "sliderKeyPoint": "#4D7A8AA6",
+      "sliderKeyPointForeground": "#FF5DAAFF",
+      "sliderBackground": "#26FFFFFF"
+    }
+  },
+  "typography": {
+    "main": {
+      "size": 17,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "paragraph": {
+      "size": 17,
+      "weight": 400,
+      "lineHeight": 20.4
+    },
+    "body1": {
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "body2": {
+      "size": 14,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "button": {
+      "size": 17,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "footnote1": {
+      "size": 13,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "footnote2": {
+      "size": 11,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "headline1": {
+      "size": 17,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "headline2": {
+      "size": 16,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "subtitle": {
+      "size": 14,
+      "weight": 700,
+      "lineHeight": 0
+    },
+    "title1": {
+      "size": 32,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "title2": {
+      "size": 24,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "title3": {
+      "size": 20,
+      "weight": 400,
+      "lineHeight": 0
+    },
+    "title4": {
+      "size": 18,
+      "weight": 400,
+      "lineHeight": 0
+    }
+  },
+  "shape": {
+    "card": 20,
+    "plainCard": 16,
+    "button": 16,
+    "textField": 16,
+    "iconButton": 40,
+    "dialog": 32,
+    "dialogButton": 16,
+    "popup": 24,
+    "bottomSheet": 28,
+    "glassSurface": 24,
+    "floatingToolbar": 50,
+    "navigationRailExpanded": 20,
+    "navigationRailCollapsed": 22,
+    "navigationBar": 27,
+    "pill": 999,
+    "continuousCornerSmoothing": 1.0
+  },
+  "size": {
+    "topAppBarButton": 44,
+    "topAppBarHorizontalPadding": 12,
+    "topAppBarTitleBlurRadius": 8,
+    "topAppBarProgressiveBlurRadius": 32,
+    "navigationBarHeight": 54,
+    "navigationBarIcon": 25,
+    "navigationBarLabel": 11,
+    "navigationBarLabelLarge": 16,
+    "navigationBarContentPaddingVertical": 6,
+    "navigationBarIndicatorPaddingVertical": 3,
+    "navigationBarContentPaddingHorizontal": 8,
+    "navigationBarIndicatorOverhang": 5,
+    "navigationBarActionSpacing": 12,
+    "navigationRailExpandedWidth": 250,
+    "navigationRailMargin": 12,
+    "navigationRailCollapsedHeight": 44,
+    "floatingToolbarCornerRadius": 50,
+    "floatingToolbarOutsideHorizontal": 12,
+    "floatingToolbarOutsideVertical": 8,
+    "glassDialogButtonMinHeight": 50,
+    "glassDialogButtonInsideMarginHorizontal": 24,
+    "dialogMaxWidth": 420,
+    "bottomSheetButtonSize": 44,
+    "bottomSheetInsideHorizontal": 12,
+    "popupMinWidth": 200,
+    "popupMaxWidth": 288,
+    "popupMaxHeight": 416,
+    "popupSafeMargin": 12,
+    "popupContentPaddingVertical": 8,
+    "popupItemMinHeight": 44,
+    "popupItemPaddingHorizontal": 20,
+    "popupItemPaddingVertical": 10,
+    "popupItemIconSize": 24,
+    "popupItemIconGap": 8,
+    "popupDividerPaddingHorizontal": 20,
+    "popupDividerPaddingVertical": 7.75,
+    "popupDividerThickness": 0.5,
+    "popupItemTickSize": 16,
+    "popupItemArrowSize": 32,
+    "searchFieldInsideHorizontal": 12,
+    "searchFieldInsideVertical": 11,
+    "baseButtonInsideHorizontal": 16,
+    "baseButtonInsideVertical": 13
+  },
+  "spacing": {
+    "pageHorizontal": 12,
+    "pageTop": 12,
+    "cardGap": 12,
+    "cardPaddingHorizontal": 18,
+    "cardPaddingTop": 16,
+    "cardPaddingBottom": 18,
+    "cardInsideCompactHorizontal": 16,
+    "optionRowMinHeight": 64,
+    "optionLabelWidth": 22,
+    "listRowPaddingHorizontal": 14,
+    "listRowPaddingVertical": 13,
+    "listRowGap": 8,
+    "panelInset": 10,
+    "sectionTitleHeight": 48,
+    "bottomBarHorizontal": 12,
+    "bottomBarVertical": 10,
+    "bottomBarGap": 12,
+    "topBarHorizontal": 12,
+    "sheetHorizontal": 12,
+    "dialogHorizontal": 24,
+    "explanationGap": 12,
+    "explanationPadding": 18
+  },
+  "glass": {
+    "cardFillAlphaLight": 0.5490196078431373,
+    "cardFillAlphaDark": 0.0784313725490196,
+    "cardFillLight": "#8CFFFFFF",
+    "cardFillDark": "#12FFFFFF",
+    "panelMaterialAlpha": 0.72,
+    "sheetFillLight": "#CCF0F0F0",
+    "sheetFillDark": "#CC242424",
+    "dialogFillLight": "#E6F0F0F0",
+    "dialogFillDark": "#E6242424",
+    "barFillLight": "#D9FBFBFB",
+    "barFillDark": "#D91C1C1E",
+    "searchFieldFillLight": "#FFE2E2E2",
+    "searchFieldFillDark": "#FF2A2A2A",
+    "segmentedTrackFillLight": "#FFFFFFFF",
+    "segmentedTrackFillDark": "#FF1C1C1E",
+    "segmentedIndicatorFillLight": "#FFEDEDED",
+    "segmentedIndicatorFillDark": "#FF2C2C2E",
+    "navigationIndicatorFillLight": "#FFECECEC",
+    "navigationIndicatorFillDark": "#1FFFFFFF",
+    "scrim": "#33000000",
+    "strokeWidth": 0.8,
+    "strokeLightHighlightAlpha": 0.6,
+    "strokeLightShadowAlpha": 0.1,
+    "strokeDarkHighlightAlpha": 0.4,
+    "strokeDarkShadowAlpha": 0.1,
+    "shadowLow": {
+      "alpha": 0.05,
+      "offsetX": 0,
+      "offsetY": 0,
+      "radius": 44
+    },
+    "shadowRegular": {
+      "alpha": 0.05,
+      "offsetX": 0,
+      "offsetY": 2,
+      "radius": 64
+    },
+    "shadowFloat": {
+      "alpha": 0.05,
+      "offsetX": 0,
+      "offsetY": 0,
+      "radius": 24
+    },
+    "shadowSheet": {
+      "alpha": 0.05,
+      "offsetX": 0,
+      "offsetY": 70,
+      "radius": 96
+    },
+    "glassStrokeLight": "#14000000",
+    "glassStrokeDark": "#1FFFFFFF",
+    "glassHighlightLight": "#99FFFFFF",
+    "glassHighlightDark": "#66FFFFFF",
+    "pressLight": "#0D000000",
+    "pressDark": "#1FFFFFFF"
+  },
+  "motion": {
+    "duration": {
+      "quick": 100,
+      "fast": 130,
+      "swap": 170,
+      "standard": 210,
+      "sheet": 230,
+      "sheetAnswered": 310,
+      "sectionChevron": 220
+    },
+    "delay": {
+      "swapFadeIn": 110,
+      "swapScaleIn": 90
+    },
+    "scale": {
+      "swapFrom": 0.8
+    },
+    "spring": {
+      "page": {
+        "response": 0.24,
+        "damping": 0.95
+      },
+      "sidePanel": {
+        "response": 0.3,
+        "damping": 1.0
+      },
+      "navigation": {
+        "response": 0.24,
+        "damping": 0.8
+      },
+      "navigationLeading": {
+        "response": 0.22,
+        "damping": 0.7
+      },
+      "navigationTrailing": {
+        "response": 0.28,
+        "damping": 0.75
+      },
+      "directoryOpen": {
+        "response": 0.37,
+        "damping": 0.96
+      },
+      "directoryClose": {
+        "response": 0.34,
+        "damping": 0.96
+      },
+      "standard": {
+        "response": 0.35,
+        "damping": 0.95
+      },
+      "popup": {
+        "response": 0.28,
+        "damping": 0.8
+      }
+    }
+  },
+  "app": {
+    "displayName": "Q&A",
+    "bundleId": "org.cy.qna",
+    "iconBackground": "#1816EE",
+    "wideBreakpoint": 740,
+    "phoneNavigationHeight": 56,
+    "phoneActionHeight": 56,
+    "phoneBarMaxWidth": 460,
+    "phoneBarHorizontal": 12,
+    "phoneBarVertical": 10,
+    "phoneControlsMinWidth": 144,
+    "phoneControlsMaxWidth": 204,
+    "phoneControlsWidthOffset": 148,
+    "sidePanelWidthRatio": 0.26,
+    "sidePanelMinWidth": 240,
+    "sidePanelMaxWidth": 312,
+    "sidePanelMargin": 12,
+    "sidePanelTop": 8,
+    "sidePanelCorner": 28,
+    "sidePanelCollapsedSize": 44,
+    "sidePanelContentTop": 56,
+    "sidePanelTitleMaxOffset": 480,
+    "bodyMaxWidth": 820,
+    "directoryPhoneHeightRatio": 0.86,
+    "directoryWideHeightRatio": 0.97,
+    "directoryMaxWidth": 680,
+    "sheetPhoneHeightRatio": 0.82,
+    "sheetHeaderButtonSize": 44,
+    "richTextLineHeightMultiplier": 1.56,
+    "questionStemFontSize": 22,
+    "optionFontSize": 17,
+    "explanationTitleFontSize": 17,
+    "searchPlaceholder": "搜索",
+    "accentHex": "#FF3482FF",
+    "errorHex": "#FFE94634",
+    "iconForeground": "#57F4C1",
+    "iconInk": "#1F08B7"
+  }
+}
