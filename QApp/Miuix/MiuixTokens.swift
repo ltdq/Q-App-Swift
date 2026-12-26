@@ -257,6 +257,18 @@ public enum MiuixSprings {
     public static let popup = MiuixSpring(response: 0.28, damping: 0.8)
 }
 
+
+public enum MiuixNavTokens {
+    public static let programmaticDuration: Double = 500
+    public static let spring = MiuixSpring(response: 0.8, damping: 0.95)
+    public static let enterWidthRatio: Double = 1
+    public static let coveredParallaxRatio: Double = 0.25
+    public static let coveredAlphaFalloff: Double = 0.1
+    public static let expansionInitialScale: Double = 0.85
+    public static let expansionCornerRadius: Double = 28
+    public static let opaqueDepth: Double = 1
+}
+
 public enum MiuixAppTokens {
     public static let displayName = "Q&A"
     public static let bundleId = "org.cy.qna"

@@ -459,5 +459,16 @@
     "errorHex": "#FFE94634",
     "iconForeground": "#57F4C1",
     "iconInk": "#1F08B7"
+  },
+  "miuixNav": {
+    "programmaticDuration": 500,
+    "springResponse": 0.8,
+    "springDamping": 0.95,
+    "enterWidthRatio": 1.0,
+    "coveredParallaxRatio": 0.25,
+    "coveredAlphaFalloff": 0.1,
+    "expansionInitialScale": 0.85,
+    "expansionCornerRadius": 28,
+    "opaqueDepth": 1
   }
 }
