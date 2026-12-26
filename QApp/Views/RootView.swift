@@ -494,11 +494,16 @@ struct RootView: View {
         guard workspace.bankMenu == nil, workspace.newListDialog == nil else { return }
         guard let bank = store.banks.first(where: { $0.id == id }), bank.size > 0 else { return }
         let alreadyActive = store.study?.bank.id == id
+        let fromLibraryPage = switchToStudy && workspace.phonePage == .library
         workspace.questionDirection = 1
+        if fromLibraryPage { workspace.suppressQuestionSlide = true }
         Task { @MainActor in
             if !alreadyActive {
                 let ok = await store.select(id)
-                guard ok else { return }
+                guard ok else {
+                    workspace.suppressQuestionSlide = false
+                    return
+                }
             }
             workspace.bookmarksOpen = false
             workspace.bankMenu = nil
@@ -507,21 +512,45 @@ struct RootView: View {
                     workspace.phonePage = .study
                 }
             }
+            releaseQuestionSlideSuppression(fromLibraryPage)
         }
     }
 
     private func openQuestion(bankId: QID, id: QID, switchToStudy: Bool) {
-        workspace.questionDirection = 1
+        let fromLibraryPage = switchToStudy && workspace.phonePage == .library
+        workspace.questionDirection = searchJumpDirection(bankId: bankId, id: id)
+        if fromLibraryPage { workspace.suppressQuestionSlide = true }
         workspace.bookmarksOpen = false
         workspace.bankMenu = nil
         Task { @MainActor in
             let ok = await store.openQuestion(bankId: bankId, id: id)
-            guard ok else { return }
+            guard ok else {
+                workspace.suppressQuestionSlide = false
+                return
+            }
             if switchToStudy, workspace.phonePage != .study {
                 withAnimation(MiuixTheme.spring(MiuixSprings.page)) {
                     workspace.phonePage = .study
                 }
             }
+            releaseQuestionSlideSuppression(fromLibraryPage)
+        }
+    }
+
+    /// 同一题库内跳题按目标位置与当前位置决定平行滑动方向；跨题库或位置未知时按前进处理（对齐 Kotlin/ArkTS）。
+    private func searchJumpDirection(bankId: QID, id: QID) -> CGFloat {
+        guard let study = store.study, study.bank.id == bankId,
+              let target = study.items.firstIndex(where: { $0.id == id }) else { return 1 }
+        return target >= study.position ? 1 : -1
+    }
+
+    /// 与 Kotlin `inLibrary` / ArkTS `suppressNav` 对齐：手机从题库页进入学习页时由外层平行滑动负责转场，
+    /// 等页面滑动动画结束后再恢复学习页内部的平行切题滑动。
+    private func releaseQuestionSlideSuppression(_ suppressed: Bool) {
+        guard suppressed else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            workspace.suppressQuestionSlide = false
         }
     }
 

@@ -19,12 +19,12 @@ Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适
 - 作答：未作答点击任意选项提交；正确项文字/字母/单选指示变强调蓝并选中；错选项文字/字母变错误红、右侧显示 X；其余保持中性；作答后不可改选。`查看讲解`（`answer = -1`）只高亮正确项并显示 `答案 X`，不标错选项。
 - 讲解标题：`答案 X` / `答对了，答案是 X` / `你选了 Y，答案是 X`；解析非空白时显示可选中 Markdown/LaTeX 文本（默认 17pt、1.56 倍行高）。
 - 上一题（首题禁用）/ 查看讲解↔收起讲解 / 下一题（`bank.size > 1` 可用；末题时无障碍标签为 `从头浏览`，点击回到第一题并清空作答）。收起讲解调用 `focus(当前下标)` 清空 answer、保留位置；空库/无 active 时整组禁用。
-- 切题：清空作答并持久化；按方向做滑动+淡入过渡并回到顶部；讲解展开/收起只在尾部增减，题干/选项屏幕位置保持。
+- 切题：清空作答并持久化；按方向做整宽平行滑动（旧页向反方向整宽滑出、新页整宽滑入，无覆盖/淡出；弹簧 `MiuixSprings.question`，0.31/0.95）并回到顶部；手机从题库页选择/打开搜索结果时由外层页面滑动接管、不叠加内部滑动；讲解展开/收起只在尾部增减，题干/选项屏幕位置保持。
 - 收藏菜单：`已有题单`（可展开/收起，按当前题所属勾选，点击即时加入/移除并更新书签状态；无题单时禁用）与 `新建题单`（命名后创建并把当前题加入）。点击外部关闭。
 
 ### 题库 / 收藏（`LibraryPage`、`LibrarySidebar`、`LibraryRows`、`CreateListSheet`）
 
-- 手机：顶部搜索框（占位 `搜索`、放大镜、有内容时清空按钮 `清空搜索`）、`题库`/`收藏` 分段控件、列表；底部导航胶囊 + 右侧操作胶囊（`题库` tab 为 `+`/`导入 JSON`，`收藏` tab 为 `+`/`创建题单`）。两页可左右滑动，点击胶囊平滑切换；打开目录/书签菜单/创建题单/管理菜单/对话框时禁用滑动。
+- 手机：顶部搜索框（占位 `搜索`、放大镜、有内容时清空按钮 `清空搜索`）、`题库`/`收藏` 分段控件、列表；底部导航胶囊 + 右侧操作胶囊（`题库` tab 为 `+`/`导入 JSON`，`收藏` tab 为 `+`/`创建题单`）。学习↔题库两页可左右滑动，点击胶囊或选择/打开题目时双页整宽平行位移切换（`MiuixSprings.page`，无覆盖）；打开目录/书签菜单/创建题单/管理菜单/对话框时禁用滑动。
 - 平板（宽 ≥ 740pt）：始终显示学习页 + 可折叠侧栏 + 右下浮动工具栏。侧栏默认展开，宽 `clamp(26%, 240, 312)`；折叠为左上角 44 圆形按钮（`收起侧栏` ↔ `打开题库`），内容裁剪淡出且不再可点/可被读屏。侧栏含搜索框、`题库`（导入题库 + 题目搜索结果）与 `收藏`（全部题单）两个可折叠分组，标题行高 48，右侧 `+` 始终可点（`导入 JSON` / `创建题单`）。
 - 列表行：题单带书签图标、名称单行省略、`N 题`、当前项蓝字 + 对勾；空项（0 题）仍显示但点击无效。长按任意位置打开管理浮层（`重命名`、`导出题库/题单`（空项禁用）、`移除题库/题单`（错误红））；浮层优先出现在行下方 16pt，靠近底部自动向上翻转并避开安全区。
 - 重命名对话框：标题 `重命名题库/题单`、名称输入框（标签 `题库名称/题单名称`）、`取消` / `保存`（空白名称禁用）；保存 trim 后立即生效。
@@ -287,7 +287,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ### UI 状态层（`QApp/State/WorkspaceState.swift`）
 
-- `@Observable final class WorkspaceState`（仅界面状态，不持久化）：`phonePage`、`sidebarExpanded`、`libraryTab`（0 题库 / 1 收藏）、`banksExpanded`、`favoritesExpanded`、`query`、`searchTerm`、`hits`、`searchDone`、`directoryOpen`、`directoryQuery`、`questionDirection`、`bookmarksOpen`、`bookmarksAnchor`、`bookmarksExpanded`、`bankMenu`、`renameTarget`、`removeTarget`、`newListDialog`。
+- `@Observable final class WorkspaceState`（仅界面状态，不持久化）：`phonePage`、`sidebarExpanded`、`libraryTab`（0 题库 / 1 收藏）、`banksExpanded`、`favoritesExpanded`、`query`、`searchTerm`、`hits`、`searchDone`、`directoryOpen`、`directoryQuery`、`questionDirection`、`suppressQuestionSlide`（手机从题库页进入学习页时由外层页面滑动接管，学习页内部切题瞬切，页面动画结束后恢复）、`bookmarksOpen`、`bookmarksAnchor`、`bookmarksExpanded`、`bankMenu`、`renameTarget`、`removeTarget`、`newListDialog`。
 - `reloadSearch(store:)` / `loadMoreSearch(store:)`（`@MainActor`）：按 `searchTerm` 记录当前结果对应的已 trim 查询词；换代计数丢弃过期页；按 id 去重；`searchDone = page.count < 64`。`loadMoreSearch` 只在查询词与 `searchTerm` 一致、未完成、未加载中时继续。输入变化的那一帧不会展示旧结果或误报“没找到”。
 - `prepareImport()` 清空搜索并展开题库分组；`prepareCreateList()` 清空搜索并展开收藏分组；`openDirectory()/closeDirectory()` 清空目录搜索；`openBookmarkMenu(anchor:)` 重置“已有题单”为收起；`swipeEnabled` 在目录/书签/管理菜单/新建题单/重命名/移除任一打开时为 false。
 - 导入/导出与对话框状态由 `RootView` 的 `@State` 持有（`pendingImport`、`exportDocument`、`exportFilename`、`showImporter`、`showExporter`）；`PendingImport` 在确认前不读取内容。
@@ -302,7 +302,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
-- **跨端差异（本轮 ArkUI 反馈后追加）**：ArkTS 端已实现“题库/题单行名称 ↔ 学习页标题”“搜索结果题干 ↔ 学习页题干”的共享元素飞行层，以及自研 MiuixNav（MiuixDefault：新页整宽滑入、旧页 1/4 视差 + alpha 衰减）用于学习页切题与手机学习/题库切页；**SwiftUI 端未实现对应增强**，切题仍为滑动+淡入、手机页切换仍为拖拽偏移，`miuixNav` token 已同步生成但 SwiftUI 代码尚未引用。若需要双端动效完全对齐，应在本地 Xcode 可运行验证时补齐。
+- **跨端差异（平行翻页对齐后更新）**：翻页两端已统一为平行式。学习页切题均为新旧页同时整宽反向移动、无覆盖/淡出，使用同一弹簧 `MiuixSprings.question`（0.31/0.95）：ArkTS 以 `MiuixNavParallel` + 旧页静态快照实现，SwiftUI 以 `AnyTransition.asymmetric(.move(edge:))` 实现；前进时新页自右侧滑入、旧页向左滑出，后退反向。手机学习↔题库切换两端均为双页整宽平行位移（`MiuixSprings.page`）。从题库页选择/打开搜索结果时由外层页面滑动接管、学习页内部不再叠加滑动的抑制逻辑三端对应（Kotlin `inLibrary` / ArkTS `suppressNav` / SwiftUI `suppressQuestionSlide`）；侧栏切库、搜索结果打开（平板）与目录跳转仍播放学习页内部平行切题。**当前剩余跨端差异仅剩 SwiftUI 端尚未实现的增强项**：ArkTS 的“题库/题单行名称 ↔ 学习页标题”“搜索结果题干 ↔ 学习页题干”共享元素飞行层（SwiftUI 未实现，`MiuixSprings.shared` 已生成供后续使用），以及 TabRow/目录 morph 等局部形变动画未在 SwiftUI 逐一复刻；这些差异不影响交互与布局语义。
 - **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51919859730` / Q-App-Swift `17ed732`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。

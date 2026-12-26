@@ -3,6 +3,7 @@ import QAppCore
 
 /// 学习页（Edge-to-Edge）：页面表面与滚动区铺满整屏，顶栏作为半透明玻璃层覆盖在状态栏 + 导航栏高度上，
 /// 内容通过 `topInset` + 顶栏高度下移，并留出底部安全区与操作栏空间；滚动时卡片从顶栏下方穿过。
+/// 切题与 Kotlin `AnimatedContent` 对齐：新旧内容同时整宽反向平行滑动（无覆盖/淡出），弹簧 `MiuixSprings.question`。
 @MainActor
 struct StudyPage: View {
     @Environment(StudyStore.self) private var store
@@ -25,14 +26,9 @@ struct StudyPage: View {
                     questionPage
                 }
                 .id(study.current.id)
-                .transition(
-                    .asymmetric(
-                        insertion: .opacity.combined(with: .offset(x: workspace.questionDirection * 30)),
-                        removal: .opacity.combined(with: .offset(x: -workspace.questionDirection * 30))
-                    )
-                )
+                .transition(questionTransition)
             }
-            .animation(MiuixTheme.spring(MiuixSprings.page), value: study.current.id)
+            .animation(MiuixTheme.spring(MiuixSprings.question), value: study.current.id)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             topBar
         }
@@ -40,6 +36,16 @@ struct StudyPage: View {
         .background {
             MiuixTheme.surface.ignoresSafeArea()
         }
+    }
+
+    /// 平行整宽切题：前进（direction > 0）新页自右侧滑入、旧页向左滑出；后退反向。
+    /// 手机从题库页选择/打开搜索结果时由外层页面滑动接管（`suppressQuestionSlide`），此处瞬切避免叠加两层滑动。
+    private var questionTransition: AnyTransition {
+        guard !workspace.suppressQuestionSlide else { return .identity }
+        if workspace.questionDirection >= 0 {
+            return .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading))
+        }
+        return .asymmetric(insertion: .move(edge: .leading), removal: .move(edge: .trailing))
     }
 
     private var topBar: some View {

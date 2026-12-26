@@ -199,16 +199,6 @@ public enum MiuixSprings {{
 }}
 
 
-public enum MiuixNavTokens {{
-    public static let programmaticDuration: Double = {swift_number(TOKENS['miuixNav']['programmaticDuration'])}
-    public static let spring = MiuixSpring(response: {swift_number(TOKENS['miuixNav']['springResponse'])}, damping: {swift_number(TOKENS['miuixNav']['springDamping'])})
-    public static let enterWidthRatio: Double = {swift_number(TOKENS['miuixNav']['enterWidthRatio'])}
-    public static let coveredParallaxRatio: Double = {swift_number(TOKENS['miuixNav']['coveredParallaxRatio'])}
-    public static let coveredAlphaFalloff: Double = {swift_number(TOKENS['miuixNav']['coveredAlphaFalloff'])}
-    public static let expansionInitialScale: Double = {swift_number(TOKENS['miuixNav']['expansionInitialScale'])}
-    public static let expansionCornerRadius: Double = {swift_number(TOKENS['miuixNav']['expansionCornerRadius'])}
-    public static let opaqueDepth: Double = {swift_number(TOKENS['miuixNav']['opaqueDepth'])}
-}}
 
 public enum MiuixAppTokens {{
 {chr(10).join(app_lines)}

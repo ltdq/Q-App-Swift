@@ -58,6 +58,8 @@ final class WorkspaceState {
     var directoryOpen = false
     var directoryQuery = ""
     var questionDirection: CGFloat = 1
+    /// 手机从题库页选择题库/打开搜索结果时，视觉转场由外层页面平行滑动负责，学习页内部不再叠加整宽切题滑动。
+    var suppressQuestionSlide = false
 
     var bookmarksOpen = false
     var bookmarksAnchor: CGRect = .zero
