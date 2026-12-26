@@ -1,13 +1,13 @@
 # Q&A · iOS（SwiftUI）
 
-Q&A 的 iOS 17+ 复刻工程。行为契约见仓库根 `docs/porting-spec.md`，视觉与 Miuix 适配要求见 `docs/miuix-native.md`，参考实现为 `Kotlin/`。
+Q&A 的 iOS 17+ 复刻工程。共享行为契约、UI 套件与原生 Miuix 适配说明随本仓库提交在 `docs/`（`porting-spec.md`、`ui-kit.md`、`miuix-native.md`），参考实现为 Q-App 项目中的 `Kotlin/`。
 
 当前状态（2026-12-26）：
 
 - 核心层 `QAppCore`、状态层 `StudyStore`、SQLite 持久化、严格 JSON 解析/校验/导出、搜索与 49 个 SPM 单测**已完成并在 Linux Swift 6.0.3 工具链上实际运行通过**；本次 UI 任务未改动核心语义。
 - **完整 SwiftUI 界面已实现**（24 个 App Swift 源文件）：原生 Miuix 组件层、iPhone/iPad 响应式工作区、学习页、题库/收藏页、题目目录、书签菜单、长按管理菜单、重命名/移除/导入/创建题单弹层、Markdown+LaTeX、文件导入导出与深浅色。
 - Miuix token 由 canonical `design/miuix-tokens.json` 生成 `QApp/Miuix/MiuixTokens.swift`（**生成物，不要手改**）。两端一致性由 `bash scripts/check-miuix-tokens.sh` 校验；本次使用的派生色包含 `glassStroke` / `glassHighlight` / `press`。
-- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51918130166)（`macos-26`，run `51918130166`）对 Q-App-Swift commit `a0ea6c5` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（此前对 `335290d`、`c97a51a` 亦各通过一次）。**Actions 仅用于 CI 编译**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
+- 本机是 Linux，没有 Xcode / iOS 模拟器：本机实际执行了全部 Swift 文件 `swiftc -parse`、Xcode 工程静态校验、核心测试 49 项、纯 Swift 文本工具与 `WorkspaceState` 的 Linux 真编译+逻辑检查。**真实 Xcode 构建已由 CI 通过**：GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51919859730)（`macos-26`，run `51919859730`）对 Q-App-Swift commit `17ed732` 执行 `xcodebuild`，结果 `BUILD SUCCEEDED`（此前对 `335290d`、`c97a51a`、`a0ea6c5`、`ffee31e`、`177388f` 亦均通过）。**Actions 仅用于 CI 编译**；运行期测试使用开发者本地设备 + Apple ID 个人团队（见[本地真机测试](#本地真机测试apple-id-个人团队)），本次环境未在模拟器/真机运行，未执行 XCUITest 或 `QAppTests`。
 - 本次不 git commit（由 root 统一处理）；`.gitignore` 已忽略 `.build/`、构建产物、`DerivedData/` 与本地 `library.db`。
 
 ## 功能
@@ -206,7 +206,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 | 核心编译 + 49 个单测 | `./scripts/run_core_tests.sh` | `Executed 49 tests, with 0 failures (0 unexpected)`；`swift test` 无编译 error |
 | 工程生成 | `ruby scripts/generate_xcodeproj.rb` | QApp 24 个 Swift 源 + 1 个资源；QAppTests 6 个核心测试 + 1 个 App 测试 |
 | 工程静态校验 | `ruby scripts/verify_xcodeproj.rb` | 全部 `ok`，退出码 0（target/配置/本地包/源与资源完整性/scheme/资源/AccentColor 对齐） |
-| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51918130166)（`macos-26`）run `51918130166`，Q-App-Swift commit `a0ea6c5`；另 `335290d`、`c97a51a` 也已通过 | `xcodebuild BUILD SUCCEEDED`（QApp target；由 `gh workflow run` 触发，本机 Linux 无法复现） |
+| 真实 Xcode 构建（CI，非本机） | GitHub Actions [`ltdq/iOS-builer`](https://github.com/ltdq/iOS-builer/actions/runs/51919859730)（`macos-26`）run `51919859730`，Q-App-Swift commit `17ed732`；另 `335290d`、`c97a51a`、`a0ea6c5`、`ffee31e`、`177388f` 也已通过 | `xcodebuild BUILD SUCCEEDED`（QApp target；由 `gh workflow run` 触发，本机 Linux 无法复现） |
 
 **未验证 / 仅本机静态或逻辑验证的部分（本机没有 Xcode / iOS 模拟器 / 真机）**：
 
@@ -302,7 +302,7 @@ cd .. && bash scripts/check-miuix-tokens.sh
 
 ## 已知限制与未验证项
 
-- **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，最新 run `51918130166` / Q-App-Swift `a0ea6c5`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
+- **构建已验证、运行期待本地验证**：真实 Xcode 构建已由 CI 通过（`macos-26`，run `51919859730` / Q-App-Swift `17ed732`，`BUILD SUCCEEDED`）；本机 Linux 只做了 `swiftc -parse`、工程静态校验与纯逻辑检查。**本次环境未在模拟器/真机运行**：Edge-to-Edge 安全区与滚动穿透、键盘、旋转、手势切页、分页哨兵、深浅色、文件选择器、toast 定时与 VoiceOver/XCUITest 均需在本地设备 + Apple ID 个人团队上实测；`QAppTests` 未在本次环境执行。
 - Markdown 只实现需求中的行内子集（粗体、行内代码、行内/块级公式、段落与换行）；标题、列表、引用、围栏代码块、链接、表格未实现（参考规格标为可选）。LaTeX 为 Unicode 近似（无斜体/数学字体/真正分式排版），未知命令去反斜杠保留名字；不保证复杂公式的视觉精确度。
 - 搜索复用 `StudyStore.search` 的逐行 SQL 扫描（未用 FTS5）；173 题规模无性能问题；`excerpt` 用 Swift Character 计数（非 BMP 字符窗口边缘可能与参考差一个字符）。
 - 列表使用 SwiftUI `ScrollView + LazyVStack`；分页哨兵在 iOS 上通过 `onAppear` 触发加载下一页，属于常规但未实机验证的懒加载行为；极少数情况下需要轻微滚动才触发下一页。
