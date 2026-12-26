@@ -92,7 +92,7 @@ Q&A 的 iOS 17+ 复刻工程。行为契约见仓库根 `docs/porting-spec.md`�
 | `MiuixNavigation.swift` | `MiuixNavigationItem`、`MiuixNavigationBar`、`MiuixFloatingToolbar` | 44/56pt 胶囊底栏（选中胶囊 + `.isSelected`）、浮动工具栏玻璃底 |
 | `MiuixOverlays.swift` | `MiuixDialog`、`MiuixSheet`、`MiuixPopup`、`MiuixMenuItem`、`MiuixPopupDivider`、`MiuixPopupMetrics`、`MiuixToast`、`MiuixSidePanel` | 遮罩 + 32 圆角/24 内边距对话框；底部弹层（拖拽条、标题/关闭、28 顶圆角、比例高度）；锚定浮层（16pt 间距、空间不足向上翻转、避开安全区）；菜单项（图标/chevron/勾选/危险色/禁用）；侧栏 28 圆角/折叠 44 圆形按钮与内容裁剪淡出 |
 
-与 Miuix 上游的差异：Compose 的 AGSL/RuntimeShader 玻璃着色器无法复用，改用系统材质 + 半透明 token 填充 + 描边/高光 + 阴影近似；侧栏折叠/展开与指示胶囊用 SwiftUI `matchedGeometryEffect`/spring 动画；不覆盖 Miuix 上游全部组件，只实现 Q&A 所需子集。`MiuixDurations`/`MiuixDelays` 中部分时长未被直接使用（动效统一走 `MiuixSprings` 的 response/damping）。
+与 Miuix 上游的差异：Compose 的 AGSL/RuntimeShader 玻璃着色器无法复用，改用系统材质 + 半透明 token 填充 + 描边/高光 + 阴影近似；侧栏折叠/展开与指示胶囊用 SwiftUI `matchedGeometryEffect`/spring 动画；不覆盖 Miuix 上游全部组件，只实现 Q&A 所需子集。侧栏分组 chevron 旋转与折叠用 `MiuixDurations.sectionChevron`（`easeInOut`），其余展开/切换/浮层动效走 `MiuixSprings` 的 response/damping；`MiuixDurations`/`MiuixDelays` 的其余时长与延迟未直接使用。
 
 ## 目录结构
 

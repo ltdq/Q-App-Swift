@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "7DF5CA887CBD62DCA7D5F50E"
+               BlueprintIdentifier = "5F83B8F1A791FD4229963016"
                BuildableName = "QApp.app"
                BlueprintName = "QApp"
                ReferencedContainer = "container:QApp.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7DF5CA887CBD62DCA7D5F50E"
+            BlueprintIdentifier = "5F83B8F1A791FD4229963016"
             BuildableName = "QApp.app"
             BlueprintName = "QApp"
             ReferencedContainer = "container:QApp.xcodeproj">
@@ -41,7 +41,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FC587EB004E4A22392F80A8E"
+               BlueprintIdentifier = "B7ECA04F6170E878E1B6EC1C"
                BuildableName = "QAppTests.xctest"
                BlueprintName = "QAppTests"
                ReferencedContainer = "container:QApp.xcodeproj">
@@ -63,7 +63,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7DF5CA887CBD62DCA7D5F50E"
+            BlueprintIdentifier = "5F83B8F1A791FD4229963016"
             BuildableName = "QApp.app"
             BlueprintName = "QApp"
             ReferencedContainer = "container:QApp.xcodeproj">
@@ -80,7 +80,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "7DF5CA887CBD62DCA7D5F50E"
+            BlueprintIdentifier = "5F83B8F1A791FD4229963016"
             BuildableName = "QApp.app"
             BlueprintName = "QApp"
             ReferencedContainer = "container:QApp.xcodeproj">
